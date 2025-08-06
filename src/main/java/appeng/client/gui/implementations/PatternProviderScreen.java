@@ -27,6 +27,7 @@ import appeng.api.config.YesNo;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
+import appeng.client.gui.widgets.PatternBoxPanel;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
@@ -53,6 +54,10 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         this.addToLeftToolbar(lockCraftingModeButton);
 
         widgets.addOpenPriorityButton();
+
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternbox", new PatternBoxPanel(style, menu.getPatternBox().getName()));
+        }
 
         this.showInPatternAccessTerminalButton = new ToggleButton(Icon.PATTERN_ACCESS_SHOW,
                 Icon.PATTERN_ACCESS_HIDE,

@@ -30,6 +30,7 @@ import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.helpers.patternprovider.PatternProviderReturnInventory;
 import appeng.menu.AEBaseMenu;
+import appeng.menu.PatternBoxMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.slot.AppEngSlot;
@@ -46,6 +47,7 @@ public class PatternProviderMenu extends AEBaseMenu {
             .build("pattern_provider");
 
     protected final PatternProviderLogic logic;
+    private final PatternBoxMenu patternBox;
 
     @GuiSync(3)
     public YesNo blockingMode = YesNo.NO;
@@ -68,6 +70,7 @@ public class PatternProviderMenu extends AEBaseMenu {
         this.createPlayerInventorySlots(playerInventory);
 
         this.logic = host.getLogic();
+        this.patternBox = new PatternBoxMenu(this);
 
         var patternInv = logic.getPatternInv();
         for (int x = 0; x < patternInv.size(); x++) {
@@ -93,6 +96,7 @@ public class PatternProviderMenu extends AEBaseMenu {
             lockCraftingMode = logic.getConfigManager().getSetting(Settings.LOCK_CRAFTING_MODE);
             craftingLockedReason = logic.getCraftingLockedReason();
             unlockStack = logic.getUnlockStack();
+            patternBox.tick();
         }
 
         super.broadcastChanges();
@@ -120,5 +124,9 @@ public class PatternProviderMenu extends AEBaseMenu {
 
     public YesNo getShowInAccessTerminal() {
         return showInAccessTerminal;
+    }
+
+    public PatternBoxMenu getPatternBox() {
+        return patternBox;
     }
 }
