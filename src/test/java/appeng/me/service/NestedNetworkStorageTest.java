@@ -235,7 +235,6 @@ class NestedNetworkStorageTest {
         var parent = new StorageService();
         var subnet = new StorageService();
         var subnetContents = exactContents(stone, 5);
-        subnetContents.reportsAll = true;
         mount(subnet, subnetContents);
         mount(parent, subnet.getCachedView());
         parent.getCachedInventory();
@@ -307,6 +306,7 @@ class NestedNetworkStorageTest {
     private static CounterStorage exactContents(AEKey key, long amount) {
         var storage = contents(key, amount);
         storage.exact = true;
+        storage.reportsAll = true;
         return storage;
     }
 

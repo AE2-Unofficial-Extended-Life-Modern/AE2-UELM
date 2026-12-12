@@ -159,6 +159,11 @@ class StorageServiceDeltaTest {
         }
 
         @Override
+        public boolean reportsAllChanges() {
+            return true;
+        }
+
+        @Override
         public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
             if (mode == Actionable.MODULATE) {
                 contents.add(what, amount);

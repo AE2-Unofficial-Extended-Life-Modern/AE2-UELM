@@ -36,11 +36,17 @@ class StorageServiceTest {
     private final KeyCounter contents = new KeyCounter();
     private final List<Map.Entry<AEKey, Long>> changes = new ArrayList<>();
     private StorageService service;
+    private boolean reportsAllChanges;
 
     @BeforeEach
     void setUp() {
         service = new StorageService();
         ((NetworkStorage) service.getInventory()).mount(0, new MEStorage() {
+            @Override
+            public boolean reportsAllChanges() {
+                return reportsAllChanges;
+            }
+
             @Override
             public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
                 if (mode == Actionable.MODULATE) {
@@ -132,6 +138,7 @@ class StorageServiceTest {
 
     @Test
     void testSimulatedInsertIsNotAChange() {
+        reportsAllChanges = true;
         tick();
 
         service.getInventory().insert(stone, 5, Actionable.SIMULATE, IActionSource.empty());
@@ -141,19 +148,29 @@ class StorageServiceTest {
     }
 
     @Test
+    void testStoragesThatDontReportAllChangesAreListedEveryTick() {
+        tick();
+
+        contents.add(stone, 3);
+
+        assertThat(tick()).containsExactly(Map.entry(stone, 3L));
+    }
+
+    @Test
     void testUnreportedChangesAreFoundByThePeriodicRebuild() {
+        reportsAllChanges = true;
         tick();
 
         contents.add(stone, 3);
         var reported = new ArrayList<Map.Entry<AEKey, Long>>();
         var ticks = 0;
-        while (reported.isEmpty() && ticks < 100) {
+        while (reported.isEmpty() && ticks < 300) {
             reported.addAll(tick());
             ticks++;
         }
 
         assertThat(reported).containsExactly(Map.entry(stone, 3L));
-        assertThat(ticks).isEqualTo(20);
+        assertThat(ticks).isEqualTo(200);
     }
 
     private List<Map.Entry<AEKey, Long>> tick() {
