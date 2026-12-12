@@ -19,7 +19,6 @@
 package appeng.crafting.pattern;
 
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -54,6 +53,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.menu.AutoCraftingMenu;
+import appeng.util.Platform;
 
 public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSupportedPattern {
     public static final int CRAFTING_GRID_DIMENSION = 3;
@@ -78,28 +78,9 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
     private final Map<Item, Boolean>[] isValidCache = new Map[9];
     /**
      * Whether the remainder of an item in a slot only depends on the item itself, and can therefore be cached for items
-     * without NBT. See {@link #USES_DEFAULT_REMAINDERS}.
+     * without NBT. See {@link #usesDefaultRemainders}.
      */
     private final boolean canCacheRemainders;
-
-    /**
-     * Whether a recipe class uses the default implementation of {@link Recipe#getRemainingItems}, which computes the
-     * remainder of every slot from the item in that slot alone.
-     */
-    private static final ClassValue<Boolean> USES_DEFAULT_REMAINDERS = new ClassValue<>() {
-        @Override
-        protected Boolean computeValue(Class<?> type) {
-            for (var name : List.of("m_7457_", "getRemainingItems")) {
-                try {
-                    return type.getMethod(name, Container.class).getDeclaringClass() == Recipe.class;
-                } catch (NoSuchMethodException ignored) {
-                } catch (LinkageError e) {
-                    return false; // Some method of the recipe refers to a missing class, i.e. of an optional mod
-                }
-            }
-            return false;
-        }
-    };
 
     public AECraftingPattern(AEItemKey definition, Level level) {
         this.definition = definition;
@@ -113,7 +94,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         // Find recipe
         var recipeId = CraftingPatternEncoding.getRecipeId(tag);
         this.recipe = level.getRecipeManager().byType(RecipeType.CRAFTING).get(recipeId);
-        this.canCacheRemainders = USES_DEFAULT_REMAINDERS.get(this.recipe.getClass());
+        this.canCacheRemainders = usesDefaultRemainders(this.recipe);
 
         // Build frame and find output
         this.testFrame = new TransientCraftingContainer(new AutoCraftingMenu(), 3, 3);
@@ -151,6 +132,19 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
                     sparseToCompressed[i] = j;
                 }
             }
+        }
+    }
+
+    /**
+     * Checks whether a recipe uses the default implementation of {@link Recipe#getRemainingItems}, which computes the
+     * remainder of every slot from the item in that slot alone.
+     */
+    private static boolean usesDefaultRemainders(CraftingRecipe recipe) {
+        var methodName = Platform.isDevelopmentEnvironment() ? "getRemainingItems" : "m_7457_";
+        try {
+            return recipe.getClass().getMethod(methodName, Container.class).getDeclaringClass() == Recipe.class;
+        } catch (NoSuchMethodException | LinkageError e) {
+            return false; // A LinkageError means that the recipe refers to a missing class, i.e. of an optional mod
         }
     }
 
