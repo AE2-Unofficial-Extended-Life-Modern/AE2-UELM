@@ -380,6 +380,10 @@ public class CachedPlane {
         return this.updates;
     }
 
+    List<BlockPos> getChanged() {
+        return this.changed;
+    }
+
     ServerLevel getLevel() {
         return this.level;
     }
