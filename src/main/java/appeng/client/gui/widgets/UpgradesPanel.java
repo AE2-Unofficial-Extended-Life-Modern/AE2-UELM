@@ -155,7 +155,7 @@ public final class UpgradesPanel implements ICompositeWidget {
 
             // Cover up the inner corner when we just drew a rather ugly "inner corner"
             if (col > 0 && lastSlot && !lastRow) {
-                INNER_CORNER.dest(x, y + SLOT_SIZE).blit(guiGraphics);
+                INNER_CORNER.dest(x, y + SLOT_SIZE).blitThemed(guiGraphics);
             }
         }
     }
@@ -237,7 +237,7 @@ public final class UpgradesPanel implements ICompositeWidget {
 
         BACKGROUND.src(srcX, srcY, srcWidth, srcHeight)
                 .dest(x, y)
-                .blit(guiGraphics);
+                .blitThemed(guiGraphics);
     }
 
     /**

@@ -17,6 +17,7 @@
     "UnbreakingMixin"
   ],
   "client": [
+    "AbstractButtonMixin",
     "AbstractContainerScreenMixin",
     "GuiGraphicsMixin",
     "WrappedGenericStackTooltipModIdMixin",

@@ -81,7 +81,7 @@ public class ToolboxPanel implements ICompositeWidget {
                 bounds.getX() + this.bounds.getX(),
                 bounds.getY() + this.bounds.getY(),
                 this.bounds.getWidth(),
-                this.bounds.getHeight()).blit(guiGraphics);
+                this.bounds.getHeight()).blitThemed(guiGraphics);
     }
 
     @Nullable

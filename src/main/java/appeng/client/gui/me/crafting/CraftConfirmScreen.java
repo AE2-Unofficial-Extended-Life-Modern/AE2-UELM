@@ -221,7 +221,7 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
 
         terminalStyle.getHeader()
                 .dest(offsetX, offsetY)
-                .blit(guiGraphics);
+                .blitThemed(guiGraphics);
 
         int y = offsetY + terminalStyle.getHeader().getSrcHeight();
 
@@ -233,10 +233,10 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
             } else if (i + 1 == rowsToDraw) {
                 blitter = terminalStyle.getLastRow();
             }
-            blitter.dest(offsetX, y).blit(guiGraphics);
+            blitter.dest(offsetX, y).blitThemed(guiGraphics);
             y += terminalStyle.getRow().getSrcHeight();
         }
-        terminalStyle.getBottom().dest(offsetX, y - 1).blit(guiGraphics);
+        terminalStyle.getBottom().dest(offsetX, y - 1).blitThemed(guiGraphics);
     }
 
     @Nullable
