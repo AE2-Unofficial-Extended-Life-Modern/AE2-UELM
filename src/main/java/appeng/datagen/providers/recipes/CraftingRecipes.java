@@ -10,6 +10,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -925,6 +926,15 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .unlockedBy("has_chest", has(ConventionTags.CHEST))
                 .unlockedBy("has_blank_pattern", has(AEItems.BLANK_PATTERN))
                 .save(consumer, AppEng.makeId("tools/pattern_box"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.COLORIZER)
+                .requires(ItemTags.WOOL)
+                .requires(ConventionTags.WOOD_STICK)
+                .requires(ConventionTags.dye(DyeColor.RED))
+                .requires(ConventionTags.dye(DyeColor.GREEN))
+                .requires(ConventionTags.dye(DyeColor.BLUE))
+                .unlockedBy("has_wool", has(ItemTags.WOOL))
+                .save(consumer, AppEng.makeId("tools/colorizer"));
 
         addPaintBalls(consumer);
 
