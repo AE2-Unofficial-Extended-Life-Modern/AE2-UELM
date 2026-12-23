@@ -66,6 +66,7 @@ import appeng.client.gui.widgets.FavoriteButton;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
+import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.client.guidebook.document.LytRect;
 import appeng.client.guidebook.render.SimpleRenderContext;
 import appeng.core.AEConfig;
@@ -161,6 +162,10 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
                 ShowPatternProviders.VISIBLE);
 
         this.addToLeftToolbar(showPatternProviders);
+
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
+        }
 
         this.searchField = widgets.addTextField("search");
         this.searchField.setResponder(str -> this.refreshList());

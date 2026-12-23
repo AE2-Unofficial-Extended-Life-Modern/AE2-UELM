@@ -66,6 +66,7 @@ import appeng.client.gui.me.crafting.SetStockAmountScreen;
 import appeng.client.gui.me.filterterminal.FilterTerminalScreen;
 import appeng.client.gui.me.filterterminal.FilterTerminalSetAmountScreen;
 import appeng.client.gui.me.items.CraftingTermScreen;
+import appeng.client.gui.me.items.PatternBoxScreen;
 import appeng.client.gui.me.items.PatternEncodingTermScreen;
 import appeng.client.gui.me.networktool.NetworkStatusScreen;
 import appeng.client.gui.me.networktool.NetworkToolScreen;
@@ -107,6 +108,7 @@ import appeng.menu.me.crafting.CraftConfirmMenu;
 import appeng.menu.me.crafting.CraftingCPUMenu;
 import appeng.menu.me.crafting.CraftingStatusMenu;
 import appeng.menu.me.items.CraftingTermMenu;
+import appeng.menu.me.items.PatternBoxMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.networktool.NetworkStatusMenu;
@@ -161,6 +163,7 @@ public final class InitScreens {
         register(SpatialAnchorMenu.TYPE, SpatialAnchorScreen::new, "/screens/spatial_anchor.json");
         register(SuperMEReplenisherMenu.TYPE, SuperMEReplenisherScreen::new, "/screens/super_me_replenisher.json");
         register(ColorizerMenu.TYPE, ColorizerScreen::new, "/screens/colorizer.json");
+        register(PatternBoxMenu.TYPE, PatternBoxScreen::new, "/screens/pattern_box.json");
 
         // Terminals
         InitScreens.<MEStorageMenu, MEStorageScreen<MEStorageMenu>>register(

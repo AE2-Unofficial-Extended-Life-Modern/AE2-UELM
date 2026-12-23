@@ -112,6 +112,7 @@ public class MEStorageMenu extends AEBaseMenu
     private final List<RestrictedInputSlot> viewCellSlots;
     private final IConfigManager clientCM;
     private final ToolboxMenu toolboxMenu;
+    private final ToolboxMenu patternBox;
     private final ITerminalHost host;
     @GuiSync(98)
     public boolean hasPower = false;
@@ -208,6 +209,7 @@ public class MEStorageMenu extends AEBaseMenu
         }
 
         this.toolboxMenu = new ToolboxMenu(this);
+        this.patternBox = ToolboxMenu.patternBox(this);
 
         setupUpgrades(host.getUpgrades());
 
@@ -218,6 +220,10 @@ public class MEStorageMenu extends AEBaseMenu
 
     public ToolboxMenu getToolbox() {
         return toolboxMenu;
+    }
+
+    public ToolboxMenu getPatternBox() {
+        return patternBox;
     }
 
     protected boolean hideViewCells() {
@@ -243,6 +249,7 @@ public class MEStorageMenu extends AEBaseMenu
     @Override
     public void broadcastChanges() {
         toolboxMenu.tick();
+        patternBox.tick();
 
         if (isServerSide()) {
             // Close the screen if the backing network inventory has changed
