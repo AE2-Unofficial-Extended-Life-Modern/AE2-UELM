@@ -151,14 +151,14 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
 
             BLITTER.src(0, yOffset, 1, 12)
                     .dest(bounds.left, bounds.top)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
             var backgroundWidth = Math.min(126, bounds.right - bounds.left - 2);
             BLITTER.src(1, yOffset, backgroundWidth, 12)
                     .dest(bounds.left + 1, bounds.top)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
             BLITTER.src(127, yOffset, 1, 12)
                     .dest(bounds.right - 1, bounds.top)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
 
             super.renderWidget(guiGraphics, mouseX, mouseY, partial);
 

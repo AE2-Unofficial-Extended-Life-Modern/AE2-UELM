@@ -102,7 +102,7 @@ public class AECheckbox extends AbstractButton {
         var textColor = isActive() ? PaletteColor.DEFAULT_TEXT_COLOR : PaletteColor.MUTED_TEXT_COLOR;
         var opacity = isActive() ? 1 : 0.5f;
 
-        icon.dest(getX(), getY()).opacity(opacity).blit(guiGraphics);
+        icon.dest(getX(), getY()).opacity(opacity).blitThemed(guiGraphics);
         var lines = font.split(getMessage(), width - SIZE - 2);
         // try to vertically center if it's just one line
         var lineY = getY() + (lines.size() <= 1 ? 4 : 1);

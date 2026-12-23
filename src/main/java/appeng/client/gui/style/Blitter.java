@@ -257,24 +257,22 @@ public final class Blitter {
         return color(r, g, b);
     }
 
-    /**
-     * As most textures should be colorized, this is the default blit method.
-     */
     public void blit(GuiGraphics guiGraphics) {
-        blit(guiGraphics, true);
+        blit(guiGraphics, r, g, b);
     }
 
     /**
-     * Alternate method signature as some textures should not be colorized. (Icons, items, fluids, etc.)
+     * Same as {@link #blit(GuiGraphics)}, but tinted with the screen color chosen by the player. Use this for screen
+     * backgrounds and controls, but not for icons or content such as fluids.
      */
-    public void blit(GuiGraphics guiGraphics, boolean colorize) {
-        if (colorize) {
-            float r = ScreenColor.getRed();
-            float g = ScreenColor.getGreen();
-            float b = ScreenColor.getBlue();
-            this.color(r, g, b);
-        }
+    public void blitThemed(GuiGraphics guiGraphics) {
+        blit(guiGraphics,
+                Math.round(r * ScreenColor.getRed()),
+                Math.round(g * ScreenColor.getGreen()),
+                Math.round(b * ScreenColor.getBlue()));
+    }
 
+    private void blit(GuiGraphics guiGraphics, int r, int g, int b) {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.setShaderTexture(0, this.texture);
 

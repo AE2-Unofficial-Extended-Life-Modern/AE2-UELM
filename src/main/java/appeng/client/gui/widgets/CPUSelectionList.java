@@ -21,7 +21,6 @@ import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.Color;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.core.AEConfig;
 import appeng.core.definitions.AEParts;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
@@ -186,9 +185,9 @@ public class CPUSelectionList implements ICompositeWidget {
         var x = bounds.getX() + this.bounds.getX();
         var y = bounds.getY() + this.bounds.getY();
 
-        header.dest(x, y, header.getSrcWidth(), header.getSrcHeight()).blit(guiGraphics);
+        header.dest(x, y, header.getSrcWidth(), header.getSrcHeight()).blitThemed(guiGraphics);
         /*
-         * background.dest( x, y, this.bounds.getWidth(), this.bounds.getHeight()).blit(guiGraphics);
+         * background.dest( x, y, this.bounds.getWidth(), this.bounds.getHeight()).blitThemed(guiGraphics);
          */
 
         // Move to first button
@@ -203,7 +202,7 @@ public class CPUSelectionList implements ICompositeWidget {
                 Mth.clamp(scrollbar.getCurrentScroll() + visibleRows, 0, menu.cpuList.cpus().size()));
         int index = 0;
         for (var cpu : cpus) {
-            int color = AEConfig.instance().getScreenColor();
+            int color = -1;
             if (cpu.serial() == menu.getSelectedCpuSerial()) {
                 color = selectedColor;
             }
@@ -213,11 +212,11 @@ public class CPUSelectionList implements ICompositeWidget {
             } else if (index + 1 == visibleRows) {
                 blitter = lastRow;
             }
-            blitter.dest(bounds.getX() + this.bounds.getX(), y).blit(guiGraphics);
+            blitter.dest(bounds.getX() + this.bounds.getX(), y).blitThemed(guiGraphics);
 
             buttonBg.dest(x, y)
                     .colorRgb(color)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
 
             var name = getCpuName(cpu);
             pose.pushPose();
@@ -281,10 +280,10 @@ public class CPUSelectionList implements ICompositeWidget {
             } else if (index + 1 == visibleRows) {
                 blitter = lastRow;
             }
-            blitter.dest(bounds.getX() + this.bounds.getX(), y).blit(guiGraphics);
+            blitter.dest(bounds.getX() + this.bounds.getX(), y).blitThemed(guiGraphics);
             y += buttonBg.getSrcHeight() + 1;
         }
-        bottom.dest(bounds.getX() + this.bounds.getX(), y - 1).blit(guiGraphics);
+        bottom.dest(bounds.getX() + this.bounds.getX(), y - 1).blitThemed(guiGraphics);
     }
 
     private String formatStorage(CraftingStatusMenu.CraftingCpuListEntry cpu) {

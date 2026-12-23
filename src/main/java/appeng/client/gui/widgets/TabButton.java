@@ -80,7 +80,7 @@ public class TabButton extends Button implements ITooltip {
                 }
             };
 
-            backdrop.getBlitter().dest(getX(), getY()).blit(guiGraphics);
+            backdrop.getBlitter().dest(getX(), getY()).blitThemed(guiGraphics);
 
             var iconX = switch (this.style) {
                 case CORNER -> 4;
@@ -90,7 +90,7 @@ public class TabButton extends Button implements ITooltip {
             var iconY = 3;
 
             if (this.icon != null) {
-                this.icon.getBlitter().dest(getX() + iconX, getY() + iconY).blit(guiGraphics, false);
+                this.icon.getBlitter().dest(getX() + iconX, getY() + iconY).blit(guiGraphics);
             }
 
             if (this.item != null) {

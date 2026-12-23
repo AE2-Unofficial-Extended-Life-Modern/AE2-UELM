@@ -99,15 +99,15 @@ public abstract class IconButton extends Button implements ITooltip {
                 pose.scale(0.5f, 0.5f, 1.f);
 
                 if (!disableBackground) {
-                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(0, 0).blit(guiGraphics);
+                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(0, 0).blitThemed(guiGraphics);
                 }
-                blitter.dest(0, 0).blit(guiGraphics, false);
+                blitter.dest(0, 0).blit(guiGraphics);
                 pose.popPose();
             } else {
                 if (!disableBackground) {
-                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(getX(), getY()).blit(guiGraphics);
+                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(getX(), getY()).blitThemed(guiGraphics);
                 }
-                icon.getBlitter().dest(getX(), getY()).blit(guiGraphics, false);
+                icon.getBlitter().dest(getX(), getY()).blit(guiGraphics);
             }
             RenderSystem.enableDepthTest();
 

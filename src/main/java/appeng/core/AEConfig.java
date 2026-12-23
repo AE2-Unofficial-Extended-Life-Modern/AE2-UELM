@@ -643,8 +643,8 @@ public final class AEConfig {
                     "Show toast when long-running crafting jobs finish.");
             this.recipeTransferMode = client.addEnum("recipeTransferMode", RecipeTransferMode.ADD,
                     "How to handle doing a recipe transfer into a GUI that already has filters set. Available options: [do_nothing, add, overwrite]");
-            this.screenColor = client.addInt("screenColor", 0xFFFFFF,
-                    "Custom hex color code to apply to all AE2 screens.");
+            this.screenColor = client.addInt("screenColor", 0xFFFFFF, 0, 0xFFFFFF,
+                    "Color applied to all AE2 screens, as a decimal RGB value.");
 
             var terminals = root.subsection("terminals");
             this.terminalStyle = terminals.addEnum("terminalStyle", TerminalStyle.SMALL);
