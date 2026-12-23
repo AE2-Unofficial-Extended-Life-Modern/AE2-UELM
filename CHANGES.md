@@ -431,4 +431,28 @@ Ports a batch of upstream performance fixes to 1.20.1, one commit per upstream c
 
 </details>
 
+<!-- CHANGELOG-PR:60 -->
+<details>
+<summary><strong>Ability to sort terminal entries by registry id</strong> · @ko-lja · merged 2026-12-23 18:33 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
+<!-- CHANGELOG-PR:61 -->
+<details>
+<summary><strong>Add a pattern box to store your patterns, similar to the network tool with upgrades</strong> · @ko-lja · merged 2026-12-23 19:15 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
+<!-- CHANGELOG-PR:62 -->
+<details>
+<summary><strong>Add a colorizer to easily change the tint and appearance of any ae2(and addon) screens</strong> · @ko-lja · merged 2026-12-23 19:24 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
 <!-- CHANGES:ENTRIES -->
