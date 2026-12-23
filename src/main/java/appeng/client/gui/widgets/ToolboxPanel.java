@@ -33,21 +33,31 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.core.localization.GuiText;
 
 /**
- * A 3x3 toolbox panel attached to the player inventory.
+ * A panel showing the contents of a portable toolbox found in the player inventory.
  */
 public class ToolboxPanel implements ICompositeWidget {
 
-    // Backdrop for the 3x3 toolbox offered by the network-tool
     private final Blitter background;
 
-    private final Component toolbeltName;
+    private final Component name;
+
+    private final GuiText hint;
 
     // Relative to the origin of the current screen (not window)
     private Rect2i bounds = new Rect2i(0, 0, 0, 0);
 
     public ToolboxPanel(ScreenStyle style, Component toolbeltName) {
-        this.background = style.getImage("toolbox");
-        this.toolbeltName = toolbeltName;
+        this(style.getImage("toolbox"), toolbeltName, GuiText.UpgradeToolbelt);
+    }
+
+    private ToolboxPanel(Blitter background, Component name, GuiText hint) {
+        this.background = background;
+        this.name = name;
+        this.hint = hint;
+    }
+
+    public static ToolboxPanel patternBox(ScreenStyle style, Component name) {
+        return new ToolboxPanel(style.getImage("patternBox"), name, GuiText.PatternStorage);
     }
 
     @Override
@@ -78,8 +88,8 @@ public class ToolboxPanel implements ICompositeWidget {
     @Override
     public Tooltip getTooltip(int mouseX, int mouseY) {
         return new Tooltip(
-                this.toolbeltName,
-                GuiText.UpgradeToolbelt.text().plainCopy().withStyle(ChatFormatting.GRAY));
+                this.name,
+                this.hint.text().plainCopy().withStyle(ChatFormatting.GRAY));
     }
 
 }

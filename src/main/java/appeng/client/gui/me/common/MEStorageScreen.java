@@ -191,6 +191,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
 
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
+        }
+
         // Restore previous search term
         if ((menu.isReturnedFromSubScreen() || config.isRememberLastSearch()) && rememberedSearch != null
                 && !rememberedSearch.isEmpty()) {

@@ -49,6 +49,10 @@ public class UpgradeableScreen<T extends UpgradeableMenu<?>> extends AEBaseScree
         if (menu.getToolbox().isPresent()) {
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
+
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
+        }
     }
 
     /**
