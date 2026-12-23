@@ -9,19 +9,21 @@ import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.slot.RestrictedInputSlot;
 
+/**
+ * @see appeng.client.gui.me.items.PatternBoxScreen
+ */
 public class PatternBoxMenu extends AEBaseMenu {
     public static final MenuType<PatternBoxMenu> TYPE = MenuTypeBuilder
             .create(PatternBoxMenu::new, PatternBoxMenuHost.class)
             .build("pattern_box");
 
-    public PatternBoxMenu(MenuType<?> menuType, int id, Inventory playerInventory, PatternBoxMenuHost host) {
-        super(menuType, id, playerInventory, host);
+    public PatternBoxMenu(int id, Inventory playerInventory, PatternBoxMenuHost host) {
+        super(TYPE, id, playerInventory, host);
 
-        for (int i = 0; i < 27; i++) {
-            this.addSlot(new RestrictedInputSlot(
-                    RestrictedInputSlot.PlacableItemType.ENCODED_PATTERN,
-                    host.getInventory(),
-                    i), SlotSemantics.ENCODED_PATTERN);
+        var inventory = host.getInventory();
+        for (int i = 0; i < inventory.size(); i++) {
+            this.addSlot(new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.ENCODED_PATTERN, inventory, i),
+                    SlotSemantics.ENCODED_PATTERN);
         }
 
         this.createPlayerInventorySlots(playerInventory);

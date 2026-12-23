@@ -66,7 +66,6 @@ import appeng.client.gui.style.TerminalStyle;
 import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.ActionButton;
 import appeng.client.gui.widgets.ISortSource;
-import appeng.client.gui.widgets.PatternBoxPanel;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.TabButton;
@@ -193,7 +192,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
         }
 
         if (menu.getPatternBox().isPresent()) {
-            this.widgets.add("patternbox", new PatternBoxPanel(style, menu.getPatternBox().getName()));
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
         }
 
         // Restore previous search term

@@ -89,7 +89,7 @@ public class SetProcessingPatternAmountScreen<C extends PatternEncodingTermMenu>
 
         // The screen JSON includes the toolbox, but we don't actually have a need for it here
         setSlotsHidden(SlotSemantics.TOOLBOX, true);
-        setSlotsHidden(SlotSemantics.PATTERNBOX, true);
+        setSlotsHidden(SlotSemantics.PATTERN_BOX, true);
     }
 
     private void confirm() {

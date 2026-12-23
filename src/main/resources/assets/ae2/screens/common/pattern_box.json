@@ -1,24 +1,24 @@
 {
   "$schema": "../schema.json",
   "slots": {
-    "PATTERNBOX": {
-      "$comment": "Only relevant if the patternbox is present",
+    "PATTERN_BOX": {
+      "$comment": "Only relevant if the pattern box is present",
       "top": 14,
       "left": -88,
       "grid": "BREAK_AFTER_3COLS"
     }
   },
   "images": {
-    "patternbox": {
-      "texture": "guis/patternbox.png",
+    "patternBox": {
+      "texture": "guis/pattern_box_panel.png",
       "textureWidth": 256,
       "textureHeight": 256,
       "srcRect": [0, 0, 68, 176]
     }
   },
   "widgets": {
-    "patternbox": {
-      "$comment": "The patternbox found on some screens",
+    "patternBox": {
+      "$comment": "The pattern box found on some screens",
       "top": 6,
       "left": -96,
       "width": 68,

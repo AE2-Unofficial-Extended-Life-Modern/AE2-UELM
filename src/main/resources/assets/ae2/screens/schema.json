@@ -357,7 +357,7 @@
           "PLAYER_INVENTORY",
           "PLAYER_HOTBAR",
           "TOOLBOX",
-          "PATTERNBOX",
+          "PATTERN_BOX",
           "CONFIG",
           "UPGRADE",
           "STORAGE_CELL",

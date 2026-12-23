@@ -65,7 +65,7 @@ public final class SlotSemantics {
     public static final SlotSemantic PLAYER_INVENTORY = register("PLAYER_INVENTORY", true);
     public static final SlotSemantic PLAYER_HOTBAR = register("PLAYER_HOTBAR", true);
     public static final SlotSemantic TOOLBOX = register("TOOLBOX", true);
-    public static final SlotSemantic PATTERNBOX = register("PATTERNBOX", true);
+    public static final SlotSemantic PATTERN_BOX = register("PATTERN_BOX", true);
     /**
      * Used for configuration slots that configure a filter, such as on planes, import/export busses, etc.
      */

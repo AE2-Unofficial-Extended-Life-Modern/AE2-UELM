@@ -28,7 +28,6 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.Upgrades;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.widgets.PatternBoxPanel;
 import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.localization.GuiText;
@@ -51,8 +50,8 @@ public class UpgradeableScreen<T extends UpgradeableMenu<?>> extends AEBaseScree
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
 
-        if (menu.getPatternbox().isPresent()) {
-            this.widgets.add("patternbox", new PatternBoxPanel(style, menu.getPatternbox().getName()));
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
         }
     }
 

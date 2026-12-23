@@ -27,10 +27,10 @@ import appeng.api.config.YesNo;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.widgets.PatternBoxPanel;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToggleButton;
+import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.core.localization.GuiText;
 import appeng.core.sync.network.NetworkHandler;
 import appeng.core.sync.packets.ConfigButtonPacket;
@@ -56,7 +56,7 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         widgets.addOpenPriorityButton();
 
         if (menu.getPatternBox().isPresent()) {
-            this.widgets.add("patternbox", new PatternBoxPanel(style, menu.getPatternBox().getName()));
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
         }
 
         this.showInPatternAccessTerminalButton = new ToggleButton(Icon.PATTERN_ACCESS_SHOW,

@@ -77,7 +77,6 @@ import appeng.core.sync.packets.MEInventoryUpdatePacket;
 import appeng.helpers.InventoryAction;
 import appeng.me.helpers.ChannelPowerSrc;
 import appeng.menu.AEBaseMenu;
-import appeng.menu.PatternBoxMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.ToolboxMenu;
 import appeng.menu.guisync.GuiSync;
@@ -113,7 +112,7 @@ public class MEStorageMenu extends AEBaseMenu
     private final List<RestrictedInputSlot> viewCellSlots;
     private final IConfigManager clientCM;
     private final ToolboxMenu toolboxMenu;
-    private final PatternBoxMenu patternBox;
+    private final ToolboxMenu patternBox;
     private final ITerminalHost host;
     @GuiSync(98)
     public boolean hasPower = false;
@@ -210,7 +209,7 @@ public class MEStorageMenu extends AEBaseMenu
         }
 
         this.toolboxMenu = new ToolboxMenu(this);
-        this.patternBox = new PatternBoxMenu(this);
+        this.patternBox = ToolboxMenu.patternBox(this);
 
         setupUpgrades(host.getUpgrades());
 
@@ -223,7 +222,7 @@ public class MEStorageMenu extends AEBaseMenu
         return toolboxMenu;
     }
 
-    public PatternBoxMenu getPatternBox() {
+    public ToolboxMenu getPatternBox() {
         return patternBox;
     }
 

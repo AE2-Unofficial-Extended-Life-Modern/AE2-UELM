@@ -36,7 +36,6 @@ import appeng.api.util.IConfigurableObject;
 import appeng.core.definitions.AEItems;
 import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.menu.AEBaseMenu;
-import appeng.menu.PatternBoxMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.ToolboxMenu;
 import appeng.menu.guisync.GuiSync;
@@ -57,14 +56,14 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
     public SchedulingMode schedulingMode = SchedulingMode.DEFAULT;
 
     private final ToolboxMenu toolbox;
-    private final PatternBoxMenu patternbox;
+    private final ToolboxMenu patternBox;
 
     public UpgradeableMenu(MenuType<?> menuType, int id, Inventory ip, T host) {
         super(menuType, id, ip, host);
         this.host = host;
 
         this.toolbox = new ToolboxMenu(this);
-        this.patternbox = new PatternBoxMenu(this);
+        this.patternBox = ToolboxMenu.patternBox(this);
 
         // The real inventory needs to be sent to the client before the upgrade slots
         // since some blocks, such as the cell workbench, have a variable number of
@@ -116,8 +115,8 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
         return toolbox;
     }
 
-    public PatternBoxMenu getPatternbox() {
-        return patternbox;
+    public ToolboxMenu getPatternBox() {
+        return patternBox;
     }
 
     @Override
@@ -127,7 +126,7 @@ public abstract class UpgradeableMenu<T extends IUpgradeableObject> extends AEBa
         }
 
         toolbox.tick();
-        patternbox.tick();
+        patternBox.tick();
 
         for (Object o : this.slots) {
             if (o instanceof OptionalFakeSlot fs) {
