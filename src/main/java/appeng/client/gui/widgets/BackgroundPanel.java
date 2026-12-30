@@ -39,6 +39,6 @@ public class BackgroundPanel implements ICompositeWidget {
 
     @Override
     public void drawBackgroundLayer(GuiGraphics guiGraphics, Rect2i bounds, Point mouse) {
-        background.dest(bounds.getX() + x, bounds.getY() + y).blit(guiGraphics);
+        background.dest(bounds.getX() + x, bounds.getY() + y).blitThemed(guiGraphics);
     }
 }

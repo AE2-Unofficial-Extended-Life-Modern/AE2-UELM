@@ -204,8 +204,8 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int slotId, int button, ClickType clickType, Player player) {
-        // Do not allow swapping with off-hand if the off-hand slot is locked
-        if (clickType == ClickType.SWAP && isPlayerInventorySlotLocked(Inventory.SLOT_OFFHAND)) {
+        // For swaps, the button is the inventory slot of the hotbar or off-hand
+        if (clickType == ClickType.SWAP && isPlayerInventorySlotLocked(button)) {
             return;
         }
 
@@ -338,6 +338,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
         return slotSemantic == SlotSemantics.PLAYER_INVENTORY
                 || slotSemantic == SlotSemantics.PLAYER_HOTBAR
                 || slotSemantic == SlotSemantics.TOOLBOX
+                || slotSemantic == SlotSemantics.PATTERN_BOX
                 // The crafting grid in the crafting terminal also shift-clicks into the network
                 || slotSemantic == SlotSemantics.CRAFTING_GRID;
     }

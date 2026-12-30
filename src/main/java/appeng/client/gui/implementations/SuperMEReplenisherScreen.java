@@ -190,7 +190,7 @@ public class SuperMEReplenisherScreen extends AEBaseScreen<SuperMEReplenisherMen
             int height = popup.getSrcHeight();
 
             popup.dest(offsetX, offsetY - height + 3)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
         }
 
     }

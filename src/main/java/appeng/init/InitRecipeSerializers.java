@@ -34,6 +34,8 @@ import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.handlers.InscriberRecipeSerializer;
 import appeng.recipes.mattercannon.MatterCannonAmmo;
 import appeng.recipes.mattercannon.MatterCannonAmmoSerializer;
+import appeng.recipes.quartzcutting.QuartzCuttingRecipe;
+import appeng.recipes.quartzcutting.QuartzCuttingRecipeSerializer;
 import appeng.recipes.transform.TransformRecipe;
 import appeng.recipes.transform.TransformRecipeSerializer;
 
@@ -50,6 +52,7 @@ public final class InitRecipeSerializers {
         register(registry, MatterCannonAmmo.TYPE_ID, MatterCannonAmmoSerializer.INSTANCE);
         register(registry, TransformRecipe.TYPE_ID, TransformRecipeSerializer.INSTANCE);
         register(registry, ChargerRecipe.TYPE_ID, ChargerRecipeSerializer.INSTANCE);
+        register(registry, QuartzCuttingRecipe.TYPE_ID, QuartzCuttingRecipeSerializer.INSTANCE);
     }
 
     private static void register(IForgeRegistry<RecipeSerializer<?>> registry, ResourceLocation id,

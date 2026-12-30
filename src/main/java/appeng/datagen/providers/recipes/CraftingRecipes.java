@@ -10,13 +10,13 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.crafting.DifferenceIngredient;
 
-import appeng.api.ids.AETags;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.util.AEColor;
 import appeng.core.AppEng;
@@ -674,11 +674,6 @@ public class CraftingRecipes extends AE2RecipeProvider {
         // recipes/network/parts
         // ====================================================
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEParts.CABLE_ANCHOR, 4)
-                .requires(AETags.METAL_INGOTS)
-                .requires(ConventionTags.QUARTZ_KNIFE)
-                .unlockedBy("has_knife", has(ConventionTags.QUARTZ_KNIFE))
-                .save(consumer, AppEng.makeId("network/parts/cable_anchor"));
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEParts.ENERGY_ACCEPTOR)
                 .requires(AEBlocks.ENERGY_ACCEPTOR)
                 .unlockedBy("has_energy_acceptor", has(AEBlocks.ENERGY_ACCEPTOR))
@@ -930,6 +925,25 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .unlockedBy("has_quartz_wrench", has(ConventionTags.QUARTZ_WRENCH))
                 .unlockedBy("has_calculation_processor", has(AEItems.CALCULATION_PROCESSOR))
                 .save(consumer, AppEng.makeId("tools/network_tool"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEItems.PATTERN_BOX)
+                .pattern("cb")
+                .pattern("be")
+                .define('c', ConventionTags.CHEST)
+                .define('b', AEItems.BLANK_PATTERN)
+                .define('e', AEItems.ENGINEERING_PROCESSOR)
+                .unlockedBy("has_chest", has(ConventionTags.CHEST))
+                .unlockedBy("has_blank_pattern", has(AEItems.BLANK_PATTERN))
+                .save(consumer, AppEng.makeId("tools/pattern_box"));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, AEItems.COLORIZER)
+                .requires(ItemTags.WOOL)
+                .requires(ConventionTags.WOOD_STICK)
+                .requires(ConventionTags.dye(DyeColor.RED))
+                .requires(ConventionTags.dye(DyeColor.GREEN))
+                .requires(ConventionTags.dye(DyeColor.BLUE))
+                .unlockedBy("has_wool", has(ItemTags.WOOL))
+                .save(consumer, AppEng.makeId("tools/colorizer"));
 
         addPaintBalls(consumer);
 

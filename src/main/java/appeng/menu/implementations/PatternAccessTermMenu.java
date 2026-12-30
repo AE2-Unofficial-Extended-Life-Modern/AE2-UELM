@@ -51,6 +51,7 @@ import appeng.core.sync.packets.PatternAccessTerminalPacket;
 import appeng.helpers.InventoryAction;
 import appeng.helpers.patternprovider.PatternContainer;
 import appeng.menu.AEBaseMenu;
+import appeng.menu.ToolboxMenu;
 import appeng.menu.guisync.GuiSync;
 import appeng.parts.reporting.PatternAccessTerminalPart;
 import appeng.util.inv.AppEngInternalInventory;
@@ -63,6 +64,7 @@ import appeng.util.inv.filter.IAEItemFilter;
 public class PatternAccessTermMenu extends AEBaseMenu {
 
     private final IConfigurableObject host;
+    private final ToolboxMenu patternBox;
     @GuiSync(1)
     public ShowPatternProviders showPatternProviders = ShowPatternProviders.VISIBLE;
 
@@ -97,6 +99,7 @@ public class PatternAccessTermMenu extends AEBaseMenu {
             boolean bindInventory) {
         super(menuType, id, ip, host);
         this.host = host;
+        this.patternBox = ToolboxMenu.patternBox(this);
         if (bindInventory) {
             this.createPlayerInventorySlots(ip);
         }
@@ -108,6 +111,8 @@ public class PatternAccessTermMenu extends AEBaseMenu {
         if (isClientSide()) {
             return;
         }
+
+        patternBox.tick();
 
         showPatternProviders = this.host.getConfigManager().getSetting(Settings.TERMINAL_SHOW_PATTERN_PROVIDERS);
 
@@ -138,6 +143,10 @@ public class PatternAccessTermMenu extends AEBaseMenu {
         } else {
             sendIncrementalUpdate();
         }
+    }
+
+    public ToolboxMenu getPatternBox() {
+        return patternBox;
     }
 
     @Nullable

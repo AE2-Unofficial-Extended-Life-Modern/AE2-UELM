@@ -191,6 +191,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }
 
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
+        }
+
         // Restore previous search term
         if ((menu.isReturnedFromSubScreen() || config.isRememberLastSearch()) && rememberedSearch != null
                 && !rememberedSearch.isEmpty()) {
@@ -520,10 +524,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
         style.getHeader()
                 .dest(offsetX, offsetY)
-                .blit(guiGraphics);
+                .blitThemed(guiGraphics);
 
         int y = offsetY;
-        style.getHeader().dest(offsetX, y).blit(guiGraphics);
+        style.getHeader().dest(offsetX, y).blitThemed(guiGraphics);
         y += style.getHeader().getSrcHeight();
 
         // To draw the first/last row, we need to at least draw 2
@@ -535,18 +539,18 @@ public class MEStorageScreen<C extends MEStorageMenu>
             } else if (x + 1 == rowsToDraw) {
                 row = style.getLastRow();
             }
-            row.dest(offsetX, y).blit(guiGraphics);
+            row.dest(offsetX, y).blitThemed(guiGraphics);
             y += style.getRow().getSrcHeight();
         }
 
-        style.getBottom().dest(offsetX, y).blit(guiGraphics);
+        style.getBottom().dest(offsetX, y).blitThemed(guiGraphics);
 
         // Draw the overlay for the pinned row(s), skips if nothing pinned
         for (int i = 0; i < repo.getPinnedRows(); i++) {
             Blitter.texture("guis/terminal.png")
                     .src(0, 204, 162, 18)
                     .dest(offsetX + 7, offsetY + style.getHeader().getSrcHeight() + i * 18)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
         }
 
         if (this.searchField != null) {

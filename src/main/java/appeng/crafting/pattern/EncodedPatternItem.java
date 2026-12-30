@@ -222,7 +222,13 @@ public abstract class EncodedPatternItem extends AEBaseItem {
     }
 
     public static List<Component> patternTooltip(IPatternDetails details) {
-        var lines = new ArrayList<Component>();
+        return patternTooltipLines(details).stream()
+                .map(line -> line.hasIcon() ? Component.literal("   ").append(line.text()) : line.text())
+                .toList();
+    }
+
+    public static List<PatternTooltipComponent.Line> patternTooltipLines(IPatternDetails details) {
+        var lines = new ArrayList<PatternTooltipComponent.Line>();
 
         var isCrafting = details instanceof AECraftingPattern;
         var substitute = isCrafting && ((AECraftingPattern) details).canSubstitute;
@@ -243,9 +249,9 @@ public abstract class EncodedPatternItem extends AEBaseItem {
             }
 
             if (first) {
-                lines.add(label);
+                lines.add(new PatternTooltipComponent.Line(label, false));
             }
-            lines.add(Component.literal("   ").append(getStackComponent(anOut, false)));
+            lines.add(new PatternTooltipComponent.Line(getStackComponent(anOut, false), true));
             first = false;
         }
 
@@ -259,9 +265,9 @@ public abstract class EncodedPatternItem extends AEBaseItem {
             var primaryInput = new GenericStack(primaryInputTemplate.what(),
                     primaryInputTemplate.amount() * anIn.getMultiplier());
             if (first) {
-                lines.add(ingredients);
+                lines.add(new PatternTooltipComponent.Line(ingredients, false));
             }
-            lines.add(Component.literal("   ").append(getStackComponent(primaryInput, true)));
+            lines.add(new PatternTooltipComponent.Line(getStackComponent(primaryInput, true), true));
             first = false;
         }
 
@@ -269,12 +275,13 @@ public abstract class EncodedPatternItem extends AEBaseItem {
             var canSubstitute = substitute ? YES : NO;
             var canSubstituteFluids = substituteFluids ? YES : NO;
 
-            lines.add(GuiText.Substitute.text(canSubstitute));
-            lines.add(GuiText.FluidSubstitutions.text(canSubstituteFluids));
+            lines.add(new PatternTooltipComponent.Line(GuiText.Substitute.text(canSubstitute), false));
+            lines.add(new PatternTooltipComponent.Line(GuiText.FluidSubstitutions.text(canSubstituteFluids), false));
         }
 
         if (!author.isEmpty()) {
-            lines.add(GuiText.EncodedBy.text(author).withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(new PatternTooltipComponent.Line(
+                    GuiText.EncodedBy.text(author).withStyle(ChatFormatting.LIGHT_PURPLE), false));
         }
 
         return lines;
@@ -295,6 +302,6 @@ public abstract class EncodedPatternItem extends AEBaseItem {
         if (details == null)
             return Optional.empty();
 
-        return Optional.of(new PatternTooltipComponent(details, patternTooltip(details)));
+        return Optional.of(new PatternTooltipComponent(details, patternTooltipLines(details)));
     }
 }

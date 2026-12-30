@@ -54,6 +54,7 @@ import appeng.datagen.providers.recipes.DecorationRecipes;
 import appeng.datagen.providers.recipes.EntropyRecipes;
 import appeng.datagen.providers.recipes.InscriberRecipes;
 import appeng.datagen.providers.recipes.MatterCannonAmmoProvider;
+import appeng.datagen.providers.recipes.QuartzCuttingRecipesProvider;
 import appeng.datagen.providers.recipes.SmeltingRecipes;
 import appeng.datagen.providers.recipes.SmithingRecipes;
 import appeng.datagen.providers.recipes.TransformRecipes;
@@ -123,6 +124,7 @@ public class AE2DataGenerators {
         pack.addProvider(SmithingRecipes::new);
         pack.addProvider(TransformRecipes::new);
         pack.addProvider(ChargerRecipes::new);
+        pack.addProvider(QuartzCuttingRecipesProvider::new);
 
         // Must run last
         pack.addProvider(packOutput -> localization);

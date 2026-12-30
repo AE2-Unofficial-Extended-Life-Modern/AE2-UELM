@@ -1,5 +1,7 @@
 package appeng.client.gui.style;
 
+import java.util.function.Consumer;
+
 import net.minecraft.client.gui.GuiGraphics;
 
 /**
@@ -35,6 +37,14 @@ public final class BackgroundGenerator {
     }
 
     public static void draw(int width, int height, GuiGraphics guiGraphics, int x, int y) {
+        draw(width, height, x, y, blitter -> blitter.blit(guiGraphics));
+    }
+
+    public static void drawThemed(int width, int height, GuiGraphics guiGraphics, int x, int y) {
+        draw(width, height, x, y, blitter -> blitter.blitThemed(guiGraphics));
+    }
+
+    private static void draw(int width, int height, int x, int y, Consumer<Blitter> drawer) {
         if (width < 2 * BORDER || height < 2 * BORDER) {
             return;
         }
@@ -43,10 +53,10 @@ public final class BackgroundGenerator {
         var bottom = y + height;
 
         // Corners first
-        TOP_LEFT.dest(x, y).blit(guiGraphics);
-        TOP_RIGHT.dest(right - BORDER, y).blit(guiGraphics);
-        BOTTOM_LEFT.dest(x, bottom - BORDER).blit(guiGraphics);
-        BOTTOM_RIGHT.dest(right - BORDER, bottom - BORDER).blit(guiGraphics);
+        drawer.accept(TOP_LEFT.dest(x, y));
+        drawer.accept(TOP_RIGHT.dest(right - BORDER, y));
+        drawer.accept(BOTTOM_LEFT.dest(x, bottom - BORDER));
+        drawer.accept(BOTTOM_RIGHT.dest(right - BORDER, bottom - BORDER));
 
         var innerWidth = width - 2 * BORDER;
         var innerHeight = height - 2 * BORDER;
@@ -54,37 +64,32 @@ public final class BackgroundGenerator {
         // Horizontally tiled
         for (var cx = 0; cx < innerWidth; cx += TILED_SIZE) {
             var tileWidth = Math.min(TILED_SIZE, innerWidth - cx);
-            TOP_MIDDLE.copy()
+            drawer.accept(TOP_MIDDLE.copy()
                     .srcWidth(tileWidth)
-                    .dest(x + BORDER + cx, y)
-                    .blit(guiGraphics);
-            BOTTOM_MIDDLE.copy()
+                    .dest(x + BORDER + cx, y));
+            drawer.accept(BOTTOM_MIDDLE.copy()
                     .srcWidth(tileWidth)
-                    .dest(x + BORDER + cx, y + height - BORDER)
-                    .blit(guiGraphics);
+                    .dest(x + BORDER + cx, y + height - BORDER));
 
             // Both horziontally and vertically tiled
             for (var cy = 0; cy < innerHeight; cy += TILED_SIZE) {
                 var tileHeight = Math.min(TILED_SIZE, innerHeight - cy);
-                MIDDLE.copy()
+                drawer.accept(MIDDLE.copy()
                         .srcWidth(tileWidth)
                         .srcHeight(tileHeight)
-                        .dest(x + BORDER + cx, y + BORDER + cy)
-                        .blit(guiGraphics);
+                        .dest(x + BORDER + cx, y + BORDER + cy));
             }
         }
 
         // Vertically tiled
         for (var cy = 0; cy < innerHeight; cy += TILED_SIZE) {
             var tileHeight = Math.min(TILED_SIZE, innerHeight - cy);
-            LEFT.copy()
+            drawer.accept(LEFT.copy()
                     .srcHeight(tileHeight)
-                    .dest(x, y + BORDER + cy)
-                    .blit(guiGraphics);
-            RIGHT.copy()
+                    .dest(x, y + BORDER + cy));
+            drawer.accept(RIGHT.copy()
                     .srcHeight(tileHeight)
-                    .dest(right - BORDER, y + BORDER + cy)
-                    .blit(guiGraphics);
+                    .dest(right - BORDER, y + BORDER + cy));
         }
     }
 

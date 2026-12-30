@@ -1,57 +1,75 @@
 package appeng.menu;
 
 import java.util.Objects;
+import java.util.function.Function;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
+import appeng.api.implementations.menuobjects.ItemMenuHost;
+import appeng.api.inventories.InternalInventory;
 import appeng.items.contents.NetworkToolMenuHost;
+import appeng.items.contents.PatternBoxMenuHost;
 import appeng.items.tools.NetworkToolItem;
+import appeng.items.tools.PatternBoxItem;
 import appeng.menu.slot.RestrictedInputSlot;
 
 /**
- * Helper class for dealing with an equipped toolbox.
+ * Helper class for dealing with a network tool or pattern box in the player inventory.
  */
 public class ToolboxMenu {
     private final AEBaseMenu menu;
     private final int slot;
-    private final NetworkToolMenuHost inv;
+    @Nullable
+    private final ItemMenuHost host;
 
     public ToolboxMenu(AEBaseMenu menu) {
+        this(menu, NetworkToolItem.findNetworkToolInv(menu.getPlayer()), NetworkToolMenuHost::getInventory,
+                RestrictedInputSlot.PlacableItemType.UPGRADES, SlotSemantics.TOOLBOX);
+    }
+
+    /**
+     * Must be called before the player inventory slots are created, since it locks the slot containing the toolbox
+     */
+    private <T extends ItemMenuHost> ToolboxMenu(AEBaseMenu menu, @Nullable T host,
+            Function<T, InternalInventory> inventoryGetter, RestrictedInputSlot.PlacableItemType slotType,
+            SlotSemantic semantic) {
         this.menu = menu;
+        this.host = host;
 
-        this.inv = NetworkToolItem.findNetworkToolInv(menu.getPlayer());
-        if (inv != null) {
-            this.slot = Objects.requireNonNullElse(inv.getSlot(), 0);
-            menu.lockPlayerInventorySlot(this.slot);
-        } else {
+        if (host == null) {
             this.slot = 0;
+            return;
         }
 
-        // Add quick access slots for the upgrade cards stored in the toolbox
-        if (isPresent()) {
-            for (int i = 0; i < 9; i++) {
-                var slot = new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.UPGRADES,
-                        this.inv.getInternalInventory(), i);
-                // The toolbox is in the network tool that is part of the player inventory
-                menu.addSlot(slot, SlotSemantics.TOOLBOX);
-            }
-        }
+        this.slot = Objects.requireNonNullElse(host.getSlot(), 0);
+        menu.lockPlayerInventorySlot(this.slot);
 
+        var inventory = inventoryGetter.apply(host);
+        for (int i = 0; i < inventory.size(); i++) {
+            menu.addSlot(new RestrictedInputSlot(slotType, inventory, i), semantic);
+        }
+    }
+
+    public static ToolboxMenu patternBox(AEBaseMenu menu) {
+        return new ToolboxMenu(menu, PatternBoxItem.findPatternBox(menu.getPlayer()), PatternBoxMenuHost::getInventory,
+                RestrictedInputSlot.PlacableItemType.ENCODED_PATTERN, SlotSemantics.PATTERN_BOX);
     }
 
     public boolean isPresent() {
-        return this.inv != null;
+        return this.host != null;
     }
 
     public void tick() {
         if (isPresent()) {
             var currentItem = menu.getPlayerInventory().getItem(slot);
 
-            if (currentItem != inv.getItemStack()) {
+            if (currentItem != host.getItemStack()) {
                 if (!currentItem.isEmpty()) {
-                    if (ItemStack.isSameItem(inv.getItemStack(), currentItem)) {
-                        menu.getPlayerInventory().setItem(slot, inv.getItemStack());
+                    if (ItemStack.isSameItem(host.getItemStack(), currentItem)) {
+                        menu.getPlayerInventory().setItem(slot, host.getItemStack());
                     } else {
                         menu.setValidMenu(false);
                     }
@@ -63,7 +81,7 @@ public class ToolboxMenu {
     }
 
     public Component getName() {
-        return this.inv != null ? this.inv.getItemStack().getHoverName() : Component.empty();
+        return this.host != null ? this.host.getItemStack().getHoverName() : Component.empty();
     }
 
 }

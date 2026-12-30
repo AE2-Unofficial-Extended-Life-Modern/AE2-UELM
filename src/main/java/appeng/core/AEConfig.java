@@ -33,6 +33,7 @@ import appeng.api.config.CondenserOutput;
 import appeng.api.config.ControllerAnimation;
 import appeng.api.config.PowerMultiplier;
 import appeng.api.config.PowerUnits;
+import appeng.api.config.RecipeTransferMode;
 import appeng.api.config.Settings;
 import appeng.api.config.TerminalStyle;
 import appeng.api.networking.pathing.ChannelMode;
@@ -533,6 +534,10 @@ public final class AEConfig {
         return CLIENT.notifyForFinishedCraftingJobs.get();
     }
 
+    public RecipeTransferMode getRecipeTransferMode() {
+        return CLIENT.recipeTransferMode.get();
+    }
+
     public void setNotifyForFinishedCraftingJobs(boolean enabled) {
         CLIENT.notifyForFinishedCraftingJobs.set(enabled);
     }
@@ -565,6 +570,15 @@ public final class AEConfig {
         return CLIENT.maxPinnedRows.get();
     }
 
+    public int getScreenColor() {
+        return CLIENT.screenColor.get();
+    }
+
+    public void setScreenColor(int color) {
+        CLIENT.screenColor.set(color);
+        save();
+    }
+
     // Setters keep visibility as low as possible.
 
     private static class ClientConfig {
@@ -582,6 +596,8 @@ public final class AEConfig {
         public final BooleanOption debugGuiOverlays;
         public final BooleanOption showPlacementPreview;
         public final BooleanOption notifyForFinishedCraftingJobs;
+        public final EnumOption<RecipeTransferMode> recipeTransferMode;
+        public final IntegerOption screenColor;
 
         // Terminal Settings
         public final EnumOption<TerminalStyle> terminalStyle;
@@ -625,6 +641,10 @@ public final class AEConfig {
                     "Show a preview of part and facade placement");
             this.notifyForFinishedCraftingJobs = client.addBoolean("notifyForFinishedCraftingJobs", true,
                     "Show toast when long-running crafting jobs finish.");
+            this.recipeTransferMode = client.addEnum("recipeTransferMode", RecipeTransferMode.ADD,
+                    "How to handle doing a recipe transfer into a GUI that already has filters set. Available options: [do_nothing, add, overwrite]");
+            this.screenColor = client.addInt("screenColor", 0xFFFFFF, 0, 0xFFFFFF,
+                    "Color applied to all AE2 screens, as a decimal RGB value.");
 
             var terminals = root.subsection("terminals");
             this.terminalStyle = terminals.addEnum("terminalStyle", TerminalStyle.SMALL);

@@ -59,7 +59,7 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
 
     @Override
     public void drawBackgroundLayer(GuiGraphics guiGraphics, Rect2i bounds, Point mouse) {
-        BG.dest(bounds.getX() + 9, bounds.getY() + bounds.getHeight() - 164).blit(guiGraphics);
+        BG.dest(bounds.getX() + 9, bounds.getY() + bounds.getHeight() - 164).blitThemed(guiGraphics);
 
         drawRecipes(guiGraphics, bounds, mouse);
 
@@ -92,7 +92,7 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
 
             var renderX = bounds.getX() + slotBounds.getX();
             var renderY = bounds.getY() + slotBounds.getY();
-            blitter.dest(renderX, renderY - 1).blit(guiGraphics);
+            blitter.dest(renderX, renderY - 1).blitThemed(guiGraphics);
             ItemStack resultItem = recipe.getResultItem(getRegistryAccess());
             guiGraphics.renderItem(resultItem, renderX, renderY);
             guiGraphics.renderItemDecorations(Minecraft.getInstance().font, resultItem, renderX, renderY);
