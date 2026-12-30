@@ -18,8 +18,13 @@
 
 package appeng.menu.me.crafting;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.Future;
 
 import org.jetbrains.annotations.Nullable;
@@ -43,13 +48,19 @@ import appeng.api.networking.crafting.ICraftingSubmitResult;
 import appeng.api.networking.crafting.UnsuitableCpus;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.storage.ISubMenuHost;
 import appeng.core.AELog;
+import appeng.core.localization.GuiText;
 import appeng.core.sync.packets.CraftConfirmPlanPacket;
+import appeng.core.sync.packets.PatternOptimizerDataPacket;
 import appeng.crafting.execution.CraftingSubmitMode;
 import appeng.crafting.execution.CraftingSubmitResult;
+import appeng.crafting.pattern.AEProcessingPattern;
+import appeng.crafting.pattern.PatternOptimization;
+import appeng.crafting.pattern.PatternOptimizer;
 import appeng.helpers.IMenuCraftingPacket;
 import appeng.me.helpers.PlayerSource;
 import appeng.me.service.CraftingService;
@@ -70,6 +81,8 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     private static final String ACTION_CYCLE_CPU = "cycleCpu";
     private static final String ACTION_START_JOB = "startJob";
     private static final String ACTION_REPLAN = "replan";
+    private static final String ACTION_REQUEST_PATTERN_OPTIMIZER = "requestPatternOptimizer";
+    private static final String ACTION_OPTIMIZE_PATTERNS = "optimizePatterns";
 
     private static final SyncableSubmitResult NO_ERROR = new SyncableSubmitResult((ICraftingSubmitResult) null);
 
@@ -82,6 +95,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
 
     private AEKey whatToCraft;
     private long amount;
+    private CalculationStrategy strategy = CalculationStrategy.REPORT_MISSING_ITEMS;
     private Future<ICraftingPlan> job;
     private ICraftingPlan result;
 
@@ -102,6 +116,16 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     public Component cpuName;
     @GuiSync(8)
     public SyncableSubmitResult submitError = NO_ERROR;
+    // High id: add-ons mix their own fields into this menu
+    @GuiSync(701)
+    public boolean canOptimizePatterns;
+
+    // Same order as the entries sent to the client, which refers to them by index
+    private List<AEProcessingPattern> patternOptimizerCandidates = List.of();
+    @Nullable
+    private PendingOptimization pendingOptimization;
+    @Nullable
+    private List<PatternOptimizerEntry> pendingPatternOptimizerEntries;
 
     private CraftingPlanSummary plan;
 
@@ -129,6 +153,8 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         registerClientAction(ACTION_CYCLE_CPU, Boolean.class, this::cycleSelectedCPU);
         registerClientAction(ACTION_START_JOB, Boolean.class, this::startJob);
         registerClientAction(ACTION_REPLAN, this::replan);
+        registerClientAction(ACTION_REQUEST_PATTERN_OPTIMIZER, this::requestPatternOptimizer);
+        registerClientAction(ACTION_OPTIMIZE_PATTERNS, OptimizePatternsRequest.class, this::optimizePatterns);
     }
 
     /**
@@ -170,10 +196,12 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
             this.job.cancel(true);
         }
         this.result = null;
+        this.patternOptimizerCandidates = List.of();
         this.clearError();
 
         this.whatToCraft = what;
         this.amount = amount;
+        this.strategy = strategy;
 
         var player = getPlayer();
 
@@ -216,12 +244,20 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         }
 
         this.cpuCycler.detectAndSendChanges(grid);
+        this.canOptimizePatterns = PatternOptimizer.hasActiveMatrix(grid);
 
         super.broadcastChanges();
 
         if (this.job != null && this.job.isDone()) {
             try {
                 this.result = this.job.get();
+
+                if (this.pendingOptimization != null && !acceptOptimization()) {
+                    if (!planJob(whatToCraft, amount, strategy)) {
+                        this.setValidMenu(false);
+                    }
+                    return;
+                }
 
                 if (!this.result.simulation() && this.isAutoStart()) {
                     this.startJob();
@@ -234,6 +270,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
             } catch (Throwable e) {
                 this.getPlayerInventory().player.sendSystemMessage(Component.literal("Error: " + e));
                 AELog.warn("Failed to start crafting job.", e);
+                undoOptimization();
                 this.setValidMenu(false);
                 this.result = null;
             }
@@ -317,6 +354,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
             this.job.cancel(true);
             this.job = null;
         }
+        undoOptimization();
     }
 
     private void onCPUSelectionChanged(CraftingCPURecord cpuRecord, boolean cpusAvailable) {
@@ -424,6 +462,213 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
 
     public void clearError() {
         this.submitError = NO_ERROR;
+    }
+
+    public void requestPatternOptimizer() {
+        if (isClientSide()) {
+            sendClientAction(ACTION_REQUEST_PATTERN_OPTIMIZER);
+            return;
+        }
+
+        var grid = getGrid();
+        if (this.result == null || this.result.simulation() || !PatternOptimizer.hasActiveMatrix(grid)) {
+            return;
+        }
+
+        var blocked = getBlockedPatterns(grid);
+        var rewritable = PatternOptimizer.getRewritablePatterns(grid);
+        boolean frozen = PatternOptimizer.hasUnknownBusyCpu(grid);
+        var candidates = new ArrayList<Map.Entry<AEProcessingPattern, Long>>();
+        for (var entry : this.result.patternTimes().entrySet()) {
+            if (!frozen
+                    && entry.getKey() instanceof AEProcessingPattern pattern
+                    && entry.getValue() > 1
+                    && PatternOptimizer.getMaxShift(grid, pattern) > 0
+                    && rewritable.contains(pattern.getDefinition())
+                    && !blocked.contains(pattern.getDefinition())) {
+                candidates.add(Map.entry(pattern, entry.getValue()));
+            }
+        }
+        candidates.sort(Map.Entry.<AEProcessingPattern, Long>comparingByValue().reversed());
+
+        var patterns = new ArrayList<AEProcessingPattern>(candidates.size());
+        var entries = new ArrayList<PatternOptimizerEntry>(candidates.size());
+        for (var candidate : candidates) {
+            var pattern = candidate.getKey();
+            patterns.add(pattern);
+            entries.add(new PatternOptimizerEntry(pattern.getPrimaryOutput(), candidate.getValue(),
+                    PatternOptimizer.getMaxShift(grid, pattern), PatternOptimizer.returnsInput(pattern)));
+        }
+        this.patternOptimizerCandidates = patterns;
+        sendPacketToClient(new PatternOptimizerDataPacket(entries));
+    }
+
+    public void optimizePatterns(long maxSteps, int[] excluded) {
+        if (isClientSide()) {
+            this.plan = null;
+            sendClientAction(ACTION_OPTIMIZE_PATTERNS, new OptimizePatternsRequest(maxSteps, excluded));
+            return;
+        }
+
+        var grid = getGrid();
+        if (this.result == null || this.result.simulation() || maxSteps <= 0
+                || !PatternOptimizer.hasActiveMatrix(grid)) {
+            // The client already cleared its plan, so send it back
+            if (this.plan != null) {
+                sendPacketToClient(new CraftConfirmPlanPacket(this.plan));
+            }
+            return;
+        }
+
+        var excludedSet = new HashSet<Integer>();
+        if (excluded != null) {
+            for (int index : excluded) {
+                excludedSet.add(index);
+            }
+        }
+
+        var blocked = getBlockedPatterns(grid);
+        var shifts = new HashMap<AEItemKey, Integer>();
+        int candidateCount = PatternOptimizer.hasUnknownBusyCpu(grid) ? 0 : this.patternOptimizerCandidates.size();
+        for (int i = 0; i < candidateCount; i++) {
+            var pattern = this.patternOptimizerCandidates.get(i);
+            var times = this.result.patternTimes().get(pattern);
+            if (excludedSet.contains(i) || times == null || blocked.contains(pattern.getDefinition())) {
+                continue;
+            }
+            int shift = PatternOptimizer.computeShift(times, maxSteps,
+                    PatternOptimizer.getMaxShift(grid, pattern));
+            if (shift > 0) {
+                shifts.put(pattern.getDefinition(), shift);
+            }
+        }
+
+        var optimization = PatternOptimizer.apply(grid, shifts);
+        if (!optimization.isEmpty()) {
+            this.pendingOptimization = new PendingOptimization(optimization, this.result.finalOutput().amount());
+        }
+        replanOtherMenus(Set.of(grid), shifts.keySet());
+
+        this.plan = null;
+        if (whatToCraft == null || !planJob(whatToCraft, amount, strategy)) {
+            goBack();
+        }
+    }
+
+    private boolean acceptOptimization() {
+        var pending = this.pendingOptimization;
+        if (this.result.simulation() || this.result.finalOutput().amount() < pending.craftedAmount()) {
+            if (undoOptimization()) {
+                getPlayer().sendSystemMessage(GuiText.PatternOptimizerReverted.text());
+            }
+            return false;
+        }
+
+        this.pendingOptimization = null;
+        var undone = pending.optimization().undoUnused(this.result);
+        if (!undone.changed().isEmpty()) {
+            replanOtherMenus(undone.grids(), undone.changed());
+            getPlayer().sendSystemMessage(GuiText.PatternOptimizerUnused.text());
+        }
+        return true;
+    }
+
+    private boolean undoOptimization() {
+        var pending = this.pendingOptimization;
+        if (pending == null) {
+            return true;
+        }
+        this.pendingOptimization = null;
+
+        var undone = pending.optimization().undo();
+        replanOtherMenus(undone.grids(), undone.changed());
+        if (!undone.complete()) {
+            getPlayer().sendSystemMessage(GuiText.PatternOptimizerKept.text());
+        }
+        return undone.complete();
+    }
+
+    private Set<AEItemKey> getBlockedPatterns(IGrid grid) {
+        var blocked = PatternOptimizer.getBlockedPatterns(grid);
+        // Another player's optimization could no longer be undone if its patterns were rewritten again
+        for (var menu : getOtherMenus()) {
+            if (menu.pendingOptimization != null) {
+                blocked.addAll(menu.pendingOptimization.optimization().getRewrittenPatterns());
+            }
+        }
+        return blocked;
+    }
+
+    private List<CraftConfirmMenu> getOtherMenus() {
+        var menus = new ArrayList<CraftConfirmMenu>();
+        if (getPlayer() instanceof ServerPlayer serverPlayer) {
+            for (var other : serverPlayer.getServer().getPlayerList().getPlayers()) {
+                if (other.containerMenu instanceof CraftConfirmMenu menu && menu != this) {
+                    menus.add(menu);
+                }
+            }
+        }
+        return menus;
+    }
+
+    private void replanOtherMenus(Set<IGrid> grids, Set<AEItemKey> changed) {
+        if (changed.isEmpty()) {
+            return;
+        }
+        for (var menu : getOtherMenus()) {
+            var grid = menu.getGrid();
+            if (grid != null && grids.contains(grid)) {
+                menu.onPatternsRewritten(changed);
+            }
+        }
+    }
+
+    private void onPatternsRewritten(Set<AEItemKey> changed) {
+        boolean affected = this.job != null;
+        if (this.result != null) {
+            for (var pattern : this.result.patternTimes().keySet()) {
+                if (changed.contains(pattern.getDefinition())) {
+                    affected = true;
+                    break;
+                }
+            }
+        }
+        if (affected && whatToCraft != null) {
+            planJob(whatToCraft, amount, strategy);
+        }
+    }
+
+    public void setPatternOptimizerEntries(List<PatternOptimizerEntry> entries) {
+        this.pendingPatternOptimizerEntries = entries;
+    }
+
+    @Nullable
+    public List<PatternOptimizerEntry> takePatternOptimizerEntries() {
+        var entries = this.pendingPatternOptimizerEntries;
+        this.pendingPatternOptimizerEntries = null;
+        return entries;
+    }
+
+    private void optimizePatterns(@Nullable OptimizePatternsRequest request) {
+        if (request != null) {
+            optimizePatterns(request.maxSteps, request.excluded);
+        }
+    }
+
+    private record PendingOptimization(PatternOptimization optimization, long craftedAmount) {
+    }
+
+    public static class OptimizePatternsRequest {
+        public long maxSteps;
+        public int[] excluded;
+
+        public OptimizePatternsRequest() {
+        }
+
+        public OptimizePatternsRequest(long maxSteps, int[] excluded) {
+            this.maxSteps = maxSteps;
+            this.excluded = excluded;
+        }
     }
 
     // Helper to sync the crafting result error

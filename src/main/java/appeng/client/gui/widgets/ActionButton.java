@@ -78,6 +78,11 @@ public class ActionButton extends IconButton {
                 displayName = ButtonToolTips.TerminalSettings;
                 displayValue = null;
             }
+            case OPTIMIZE_PATTERNS -> {
+                icon = Icon.OPTIMIZE_PATTERNS;
+                displayName = ButtonToolTips.OptimizePatterns;
+                displayValue = null;
+            }
             default -> throw new IllegalArgumentException("Unknown ActionItem: " + action);
         }
 

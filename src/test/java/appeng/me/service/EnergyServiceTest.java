@@ -2,6 +2,8 @@ package appeng.me.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
+
 import org.assertj.core.data.Offset;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,6 +15,7 @@ import appeng.api.config.Actionable;
 import appeng.me.AbstractGridNodeTest;
 import appeng.me.GridConnection;
 import appeng.me.ManagedGridNode;
+import appeng.me.energy.IEnergyOverlayGridConnection;
 
 class EnergyServiceTest extends AbstractGridNodeTest {
     public static final Offset<Double> TOLERANCE = Offset.offset(0.1);
@@ -87,6 +90,19 @@ class EnergyServiceTest extends AbstractGridNodeTest {
         // Stored energy should not have increased
         energyService.refreshPower();
         assertThat(energyService.getStoredPower()).isCloseTo(40, TOLERANCE);
+    }
+
+    @Test
+    void testMaxConnectedPowerIncludesOverlayGrids() {
+        var mgn1 = new ManagedGridNode(owner, listener);
+        var mgn2 = createAndInitNode();
+        mgn1.addService(IEnergyOverlayGridConnection.class,
+                () -> List.of((EnergyService) mgn2.getGrid().getEnergyService()));
+        mgn1.create(level, null);
+
+        var energyService = (EnergyService) mgn1.getGrid().getEnergyService();
+        assertThat(energyService.getMaxStoredPower()).isCloseTo(25, TOLERANCE);
+        assertThat(energyService.getMaxConnectedPower()).isCloseTo(50, TOLERANCE);
     }
 
     @NotNull

@@ -451,6 +451,14 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
         return this.providerPowerSum + this.localStorage.getAEMaxPower();
     }
 
+    public double getMaxConnectedPower() {
+        double max = 0;
+        for (var service : getConnectedServices()) {
+            max += service.getMaxStoredPower();
+        }
+        return max;
+    }
+
     @Override
     public double getEnergyDemand(double maxRequired) {
         double required = 0;

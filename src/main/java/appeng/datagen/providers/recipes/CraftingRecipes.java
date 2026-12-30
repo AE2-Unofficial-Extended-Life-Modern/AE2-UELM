@@ -462,6 +462,15 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .unlockedBy("has_formation_core", has(AEItems.FORMATION_CORE))
                 .unlockedBy("has_engineering_processor", has(AEItems.ENGINEERING_PROCESSOR))
                 .save(consumer, AppEng.makeId("network/blocks/super_me_replenisher"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.PATTERN_OPTIMIZATION_MATRIX)
+                .pattern("aba")
+                .pattern("bcb")
+                .pattern("aba")
+                .define('a', AEItems.LOGIC_PROCESSOR)
+                .define('b', AEItems.ENGINEERING_PROCESSOR)
+                .define('c', AEBlocks.CRAFTING_UNIT)
+                .unlockedBy("has_crafting_unit", has(AEBlocks.CRAFTING_UNIT))
+                .save(consumer, AppEng.makeId("network/blocks/pattern_optimization_matrix"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.QUANTUM_LINK)
                 .pattern("aba")
                 .pattern("b b")

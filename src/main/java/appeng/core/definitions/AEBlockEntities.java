@@ -40,6 +40,7 @@ import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.blockentity.crafting.CraftingMonitorBlockEntity;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.crafting.PatternOptimizationMatrixBlockEntity;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.misc.CellWorkbenchBlockEntity;
 import appeng.blockentity.misc.ChargerBlockEntity;
@@ -118,6 +119,9 @@ public final class AEBlockEntities {
     public static final BlockEntityType<SuperMEReplenisherBlockEntity> SUPER_ME_REPLENISHER = create(
             "super_me_replenisher", SuperMEReplenisherBlockEntity.class, SuperMEReplenisherBlockEntity::new,
             AEBlocks.SUPER_ME_REPLENISHER);
+    public static final BlockEntityType<PatternOptimizationMatrixBlockEntity> PATTERN_OPTIMIZATION_MATRIX = create(
+            "pattern_optimization_matrix", PatternOptimizationMatrixBlockEntity.class,
+            PatternOptimizationMatrixBlockEntity::new, AEBlocks.PATTERN_OPTIMIZATION_MATRIX);
     public static final BlockEntityType<CondenserBlockEntity> CONDENSER = create("condenser",
             CondenserBlockEntity.class,
             CondenserBlockEntity::new, AEBlocks.CONDENSER);
