@@ -21,6 +21,8 @@ package appeng.crafting.pattern;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -35,6 +37,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MilkBucketItem;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
@@ -50,6 +53,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.menu.AutoCraftingMenu;
+import appeng.util.Platform;
 
 public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSupportedPattern {
     public static final int CRAFTING_GRID_DIMENSION = 3;
@@ -72,6 +76,11 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
      */
     @SuppressWarnings("unchecked")
     private final Map<Item, Boolean>[] isValidCache = new Map[9];
+    /**
+     * Whether the remainder of an item in a slot only depends on the item itself, and can therefore be cached for items
+     * without NBT. See {@link #usesDefaultRemainders}.
+     */
+    private final boolean canCacheRemainders;
 
     public AECraftingPattern(AEItemKey definition, Level level) {
         this.definition = definition;
@@ -85,6 +94,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         // Find recipe
         var recipeId = CraftingPatternEncoding.getRecipeId(tag);
         this.recipe = level.getRecipeManager().byType(RecipeType.CRAFTING).get(recipeId);
+        this.canCacheRemainders = usesDefaultRemainders(this.recipe);
 
         // Build frame and find output
         this.testFrame = new TransientCraftingContainer(new AutoCraftingMenu(), 3, 3);
@@ -122,6 +132,19 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
                     sparseToCompressed[i] = j;
                 }
             }
+        }
+    }
+
+    /**
+     * Checks whether a recipe uses the default implementation of {@link Recipe#getRemainingItems}, which computes the
+     * remainder of every slot from the item in that slot alone.
+     */
+    private static boolean usesDefaultRemainders(CraftingRecipe recipe) {
+        var methodName = Platform.isDevelopmentEnvironment() ? "getRemainingItems" : "m_7457_";
+        try {
+            return recipe.getClass().getMethod(methodName, Container.class).getDeclaringClass() == Recipe.class;
+        } catch (NoSuchMethodException | LinkageError e) {
+            return false; // A LinkageError means that the recipe refers to a missing class, i.e. of an optional mod
         }
     }
 
@@ -281,7 +304,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
 
     private ItemStack getRecipeRemainder(int slot, AEItemKey key) {
         // Note: no need to call assemble again since we can assume that the item is valid!
-        // Consider making this more efficient in the future? (e.g. cache the produced remainders)
+        // The inputs cache the result where possible, see Input#getRemainingKey.
 
         // Fill frame
         var previousStack = testFrame.removeItemNoUpdate(slot);
@@ -485,10 +508,15 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         return item;
     }
 
-    private class Input implements IInput {
+    private class Input implements AEPatternInput {
         private final int slot;
         private final GenericStack[] possibleInputs;
         private final long multiplier;
+        /**
+         * Remainders of items without NBT, if the recipe allows caching them. This is also used by crafting
+         * calculations, which don't run on the server thread.
+         */
+        private final Map<Item, Optional<AEItemKey>> remainderCache = new ConcurrentHashMap<>();
 
         private Input(int slot, GenericStack condensedInput) {
             this.slot = slot;
@@ -515,6 +543,12 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         }
 
         @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            // See isValid, and the constructor for possibleInputs
+            return !canSubstitute;
+        }
+
+        @Override
         public long getMultiplier() {
             return multiplier;
         }
@@ -533,10 +567,26 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         @Nullable
         @Override
         public AEKey getRemainingKey(AEKey template) {
-            if (template instanceof AEItemKey itemKey) {
+            if (!(template instanceof AEItemKey itemKey)) {
+                return null;
+            }
+            if (!canCacheRemainders || itemKey.hasTag() || hasCapabilityData(itemKey)) {
                 return AEItemKey.of(getRecipeRemainder(slot, itemKey));
             }
-            return null;
+
+            var remainder = remainderCache.get(itemKey.getItem());
+            if (remainder == null) {
+                remainder = Optional.ofNullable(AEItemKey.of(getRecipeRemainder(slot, itemKey)));
+                remainderCache.putIfAbsent(itemKey.getItem(), remainder);
+            }
+            return remainder.orElse(null);
+        }
+
+        /**
+         * Checks a key without NBT for data of Forge capabilities, which is stored separately.
+         */
+        private static boolean hasCapabilityData(AEItemKey itemKey) {
+            return !itemKey.equals(AEItemKey.of(itemKey.getItem()));
         }
     }
 }

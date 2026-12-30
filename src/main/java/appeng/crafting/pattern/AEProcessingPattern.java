@@ -129,7 +129,7 @@ public class AEProcessingPattern implements IPatternDetails {
         }
     }
 
-    private static class Input implements IInput {
+    private static class Input implements AEPatternInput {
         private final GenericStack[] template;
         private final long multiplier;
 
@@ -151,6 +151,11 @@ public class AEProcessingPattern implements IPatternDetails {
         @Override
         public boolean isValid(AEKey input, Level level) {
             return input.matches(template[0]);
+        }
+
+        @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            return true;
         }
 
         @Nullable
