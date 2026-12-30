@@ -431,4 +431,12 @@ Ports a batch of upstream performance fixes to 1.20.1, one commit per upstream c
 
 </details>
 
+<!-- CHANGELOG-PR:60 -->
+<details>
+<summary><strong>Ability to sort terminal entries by registry id</strong> · @ko-lja · merged 2026-12-23 18:33 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
 <!-- CHANGES:ENTRIES -->
