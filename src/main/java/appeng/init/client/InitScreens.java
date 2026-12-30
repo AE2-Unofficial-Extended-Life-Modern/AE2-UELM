@@ -46,6 +46,7 @@ import appeng.client.gui.implementations.InscriberScreen;
 import appeng.client.gui.implementations.InterfaceScreen;
 import appeng.client.gui.implementations.MolecularAssemblerScreen;
 import appeng.client.gui.implementations.PatternProviderScreen;
+import appeng.client.gui.implementations.PatternReplacementScreen;
 import appeng.client.gui.implementations.PriorityScreen;
 import appeng.client.gui.implementations.QNBScreen;
 import appeng.client.gui.implementations.QuartzKnifeScreen;
@@ -90,6 +91,7 @@ import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
+import appeng.menu.implementations.PatternReplacementMenu;
 import appeng.menu.implementations.PriorityMenu;
 import appeng.menu.implementations.QNBMenu;
 import appeng.menu.implementations.QuartzKnifeMenu;
@@ -164,6 +166,7 @@ public final class InitScreens {
         register(SuperMEReplenisherMenu.TYPE, SuperMEReplenisherScreen::new, "/screens/super_me_replenisher.json");
         register(ColorizerMenu.TYPE, ColorizerScreen::new, "/screens/colorizer.json");
         register(PatternBoxMenu.TYPE, PatternBoxScreen::new, "/screens/pattern_box.json");
+        register(PatternReplacementMenu.TYPE, PatternReplacementScreen::new, "/screens/pattern_replacement.json");
 
         // Terminals
         InitScreens.<MEStorageMenu, MEStorageScreen<MEStorageMenu>>register(

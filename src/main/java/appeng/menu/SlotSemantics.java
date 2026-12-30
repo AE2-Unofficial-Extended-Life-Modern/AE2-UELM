@@ -116,4 +116,7 @@ public final class SlotSemantics {
             .register("SUPER_ME_REPLENISHER_LEFT_STORAGE_CELL", false);
     public static final SlotSemantic RIGHT_STORAGE_CELL = SlotSemantics
             .register("SUPER_ME_REPLENISHER_RIGHT_STORAGE_CELL", false);
+
+    public static final SlotSemantic PATTERN_REPLACEMENT_FIND = register("PATTERN_REPLACEMENT_FIND", false);
+    public static final SlotSemantic PATTERN_REPLACEMENT_WITH = register("PATTERN_REPLACEMENT_WITH", false);
 }

@@ -1,0 +1,32 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "generatedBackground": {
+    "width": 176,
+    "height": 64
+  },
+  "text": {
+    "message": {
+      "position": {
+        "left": 88,
+        "top": 11
+      },
+      "align": "CENTER",
+      "maxWidth": 160
+    }
+  },
+  "widgets": {
+    "cancel": {
+      "left": 8,
+      "bottom": 28,
+      "width": 60,
+      "height": 20
+    },
+    "confirm": {
+      "right": 68,
+      "bottom": 28,
+      "width": 60,
+      "height": 20
+    }
+  }
+}

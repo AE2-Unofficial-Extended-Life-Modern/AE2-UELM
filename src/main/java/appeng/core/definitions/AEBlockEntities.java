@@ -42,6 +42,7 @@ import appeng.blockentity.crafting.CraftingMonitorBlockEntity;
 import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
 import appeng.blockentity.crafting.PatternOptimizationMatrixBlockEntity;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
+import appeng.blockentity.crafting.PatternReplacementMatrixBlockEntity;
 import appeng.blockentity.misc.CellWorkbenchBlockEntity;
 import appeng.blockentity.misc.ChargerBlockEntity;
 import appeng.blockentity.misc.CondenserBlockEntity;
@@ -122,6 +123,9 @@ public final class AEBlockEntities {
     public static final BlockEntityType<PatternOptimizationMatrixBlockEntity> PATTERN_OPTIMIZATION_MATRIX = create(
             "pattern_optimization_matrix", PatternOptimizationMatrixBlockEntity.class,
             PatternOptimizationMatrixBlockEntity::new, AEBlocks.PATTERN_OPTIMIZATION_MATRIX);
+    public static final BlockEntityType<PatternReplacementMatrixBlockEntity> PATTERN_REPLACEMENT_MATRIX = create(
+            "pattern_replacement_matrix", PatternReplacementMatrixBlockEntity.class,
+            PatternReplacementMatrixBlockEntity::new, AEBlocks.PATTERN_REPLACEMENT_MATRIX);
     public static final BlockEntityType<CondenserBlockEntity> CONDENSER = create("condenser",
             CondenserBlockEntity.class,
             CondenserBlockEntity::new, AEBlocks.CONDENSER);

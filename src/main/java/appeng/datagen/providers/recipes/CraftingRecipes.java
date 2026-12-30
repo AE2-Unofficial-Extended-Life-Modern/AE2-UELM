@@ -471,6 +471,15 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('c', AEBlocks.CRAFTING_UNIT)
                 .unlockedBy("has_crafting_unit", has(AEBlocks.CRAFTING_UNIT))
                 .save(consumer, AppEng.makeId("network/blocks/pattern_optimization_matrix"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.PATTERN_REPLACEMENT_MATRIX)
+                .pattern("aba")
+                .pattern("bcb")
+                .pattern("aba")
+                .define('a', AEItems.CALCULATION_PROCESSOR)
+                .define('b', AEItems.ENGINEERING_PROCESSOR)
+                .define('c', AEBlocks.CRAFTING_UNIT)
+                .unlockedBy("has_crafting_unit", has(AEBlocks.CRAFTING_UNIT))
+                .save(consumer, AppEng.makeId("network/blocks/pattern_replacement_matrix"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AEBlocks.QUANTUM_LINK)
                 .pattern("aba")
                 .pattern("b b")

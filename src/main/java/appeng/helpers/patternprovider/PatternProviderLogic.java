@@ -140,6 +140,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         this.configManager.registerSetting(Settings.BLOCKING_MODE, YesNo.NO);
         this.configManager.registerSetting(Settings.PATTERN_ACCESS_TERMINAL, YesNo.YES);
         this.configManager.registerSetting(Settings.ALLOW_PATTERN_OPTIMIZATION, YesNo.YES);
+        this.configManager.registerSetting(Settings.ALLOW_PATTERN_REPLACEMENT, YesNo.YES);
         this.configManager.registerSetting(Settings.LOCK_CRAFTING_MODE, LockCraftingMode.NONE);
 
         this.returnInv = new PatternProviderReturnInventory(() -> {

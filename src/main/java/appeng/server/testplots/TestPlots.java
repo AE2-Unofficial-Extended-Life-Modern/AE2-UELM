@@ -93,6 +93,7 @@ public final class TestPlots {
                 MemoryCardTestPlots.class,
                 PatternProviderLockModePlots.class,
                 PatternProviderPlots.class,
+                PatternReplacementPlots.class,
                 SpatialTestPlots.class,
                 QnbTestPlots.class,
                 GuidebookPlot.class,

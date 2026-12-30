@@ -165,7 +165,7 @@ public final class PatternOptimizer {
         return blocked;
     }
 
-    private static Set<AEItemKey> getJobPatterns(IGrid grid) {
+    static Set<AEItemKey> getJobPatterns(IGrid grid) {
         var patterns = new HashSet<IPatternDetails>();
         if (grid.getCraftingService() instanceof CraftingService craftingService) {
             craftingService.collectJobPatterns(patterns);
@@ -260,7 +260,7 @@ public final class PatternOptimizer {
         return true;
     }
 
-    private static List<PatternContainer> getPatternContainers(IGrid grid, boolean activeOnly) {
+    static List<PatternContainer> getPatternContainers(IGrid grid, boolean activeOnly) {
         var result = new ArrayList<PatternContainer>();
         for (var machineClass : grid.getMachineClasses()) {
             if (PatternContainer.class.isAssignableFrom(machineClass)) {

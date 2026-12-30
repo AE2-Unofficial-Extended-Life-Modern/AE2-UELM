@@ -42,6 +42,7 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
     private final SettingToggleButton<LockCraftingMode> lockCraftingModeButton;
     private final ToggleButton showInPatternAccessTerminalButton;
     private final SettingToggleButton<YesNo> allowPatternOptimizationButton;
+    private final SettingToggleButton<YesNo> allowPatternReplacementButton;
     private final PatternProviderLockReason lockReason;
 
     public PatternProviderScreen(C menu, Inventory playerInventory, Component title,
@@ -70,6 +71,10 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
                 YesNo.YES);
         this.addToLeftToolbar(this.allowPatternOptimizationButton);
 
+        this.allowPatternReplacementButton = new ServerSettingToggleButton<>(Settings.ALLOW_PATTERN_REPLACEMENT,
+                YesNo.YES);
+        this.addToLeftToolbar(this.allowPatternReplacementButton);
+
         this.lockReason = new PatternProviderLockReason(this);
         widgets.add("lockReason", this.lockReason);
     }
@@ -83,6 +88,7 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         this.lockCraftingModeButton.set(this.menu.getLockCraftingMode());
         this.showInPatternAccessTerminalButton.setState(this.menu.getShowInAccessTerminal() == YesNo.YES);
         this.allowPatternOptimizationButton.set(this.menu.getAllowPatternOptimization());
+        this.allowPatternReplacementButton.set(this.menu.getAllowPatternReplacement());
     }
 
     private void selectNextPatternProviderMode() {

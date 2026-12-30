@@ -31,6 +31,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -590,32 +591,57 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
 
     private Set<AEItemKey> getBlockedPatterns(IGrid grid) {
         var blocked = PatternOptimizer.getBlockedPatterns(grid);
-        // Another player's optimization could no longer be undone if its patterns were rewritten again
-        for (var menu : getOtherMenus()) {
-            if (menu.pendingOptimization != null) {
-                blocked.addAll(menu.pendingOptimization.optimization().getRewrittenPatterns());
-            }
-        }
+        blocked.addAll(getPendingOptimizedPatterns(getOtherMenus()));
         return blocked;
     }
 
     private List<CraftConfirmMenu> getOtherMenus() {
+        if (!(getPlayer() instanceof ServerPlayer serverPlayer)) {
+            return List.of();
+        }
+        var menus = getOpenMenus(serverPlayer.getServer());
+        menus.remove(this);
+        return menus;
+    }
+
+    private static List<CraftConfirmMenu> getOpenMenus(MinecraftServer server) {
         var menus = new ArrayList<CraftConfirmMenu>();
-        if (getPlayer() instanceof ServerPlayer serverPlayer) {
-            for (var other : serverPlayer.getServer().getPlayerList().getPlayers()) {
-                if (other.containerMenu instanceof CraftConfirmMenu menu && menu != this) {
-                    menus.add(menu);
-                }
+        for (var player : server.getPlayerList().getPlayers()) {
+            if (player.containerMenu instanceof CraftConfirmMenu menu) {
+                menus.add(menu);
             }
         }
         return menus;
     }
 
+    public static Set<AEItemKey> getPendingOptimizedPatterns(MinecraftServer server) {
+        return getPendingOptimizedPatterns(getOpenMenus(server));
+    }
+
+    // Another player's optimization could no longer be undone if its patterns were rewritten again
+    private static Set<AEItemKey> getPendingOptimizedPatterns(List<CraftConfirmMenu> menus) {
+        var patterns = new HashSet<AEItemKey>();
+        for (var menu : menus) {
+            if (menu.pendingOptimization != null) {
+                patterns.addAll(menu.pendingOptimization.optimization().getRewrittenPatterns());
+            }
+        }
+        return patterns;
+    }
+
     private void replanOtherMenus(Set<IGrid> grids, Set<AEItemKey> changed) {
+        replanMenus(getOtherMenus(), grids, changed);
+    }
+
+    public static void replanOpenMenus(MinecraftServer server, IGrid grid, Set<AEItemKey> changed) {
+        replanMenus(getOpenMenus(server), Set.of(grid), changed);
+    }
+
+    private static void replanMenus(List<CraftConfirmMenu> menus, Set<IGrid> grids, Set<AEItemKey> changed) {
         if (changed.isEmpty()) {
             return;
         }
-        for (var menu : getOtherMenus()) {
+        for (var menu : menus) {
             var grid = menu.getGrid();
             if (grid != null && grids.contains(grid)) {
                 menu.onPatternsRewritten(changed);

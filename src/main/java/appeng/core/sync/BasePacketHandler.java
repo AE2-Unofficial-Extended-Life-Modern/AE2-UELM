@@ -55,6 +55,7 @@ import appeng.core.sync.packets.NetworkStatusPacket;
 import appeng.core.sync.packets.PartLeftClickPacket;
 import appeng.core.sync.packets.PatternAccessTerminalPacket;
 import appeng.core.sync.packets.PatternOptimizerDataPacket;
+import appeng.core.sync.packets.PatternReplacementPreviewPacket;
 import appeng.core.sync.packets.SwapSlotsPacket;
 import appeng.core.sync.packets.SwitchGuisPacket;
 
@@ -123,7 +124,9 @@ public class BasePacketHandler {
                 FilterTerminalSetFilterPacket::new),
         FILTER_TERMINAL_ACTION(FilterTerminalActionPacket.class, FilterTerminalActionPacket::new),
 
-        PATTERN_OPTIMIZER_DATA(PatternOptimizerDataPacket.class, PatternOptimizerDataPacket::new);
+        PATTERN_OPTIMIZER_DATA(PatternOptimizerDataPacket.class, PatternOptimizerDataPacket::new),
+
+        PATTERN_REPLACEMENT_PREVIEW(PatternReplacementPreviewPacket.class, PatternReplacementPreviewPacket::new);
 
         private final Function<FriendlyByteBuf, BasePacket> factory;
 
