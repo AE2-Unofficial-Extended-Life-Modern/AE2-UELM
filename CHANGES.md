@@ -455,4 +455,12 @@ _No pull-request description was provided._
 
 </details>
 
+<!-- CHANGELOG-PR:63 -->
+<details>
+<summary><strong>Pattern optimization matrix</strong> · @ko-lja · merged 2026-12-30 09:24 UTC</summary>
+
+Quickly optimize patterns by multiplying their stacks. For a full description refer to the [guide](https://github.com/AE2-Unofficial-Extended-Life-Modern/AE2-UELM/commit/1d53e5ef062b8850598d4038e441e6547f09451b#diff-1f3908da446162460cfe8191b87827ace7edbd90721cf3f908f7a33bddbf122f)
+
+</details>
+
 <!-- CHANGES:ENTRIES -->
