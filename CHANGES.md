@@ -463,4 +463,12 @@ Quickly optimize patterns by multiplying their stacks. For a full description re
 
 </details>
 
+<!-- CHANGELOG-PR:64 -->
+<details>
+<summary><strong>Pattern replacement matrix</strong> · @ko-lja · merged 2026-12-30 09:38 UTC</summary>
+
+Swap an ingredient or product in all processing patterns on a network at once, with an optional amount multiplier. For a full description refer to the [guide](https://github.com/AE2-Unofficial-Extended-Life-Modern/AE2-UELM/commit/3ef4f91143232ffbfa3fb71379ccb1d238e6793b#diff-a77af73c0169da73715fe01e37fab6030044bb3cb9a65f36e368a92463acc81d)
+
+</details>
+
 <!-- CHANGES:ENTRIES -->
