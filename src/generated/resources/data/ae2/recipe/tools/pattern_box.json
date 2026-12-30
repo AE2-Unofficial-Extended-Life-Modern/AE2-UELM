@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "ae2:blank_pattern"
+    },
+    "c": {
+      "tag": "c:chests/wooden"
+    },
+    "e": {
+      "item": "ae2:engineering_processor"
+    }
+  },
+  "pattern": [
+    "cb",
+    "be"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:pattern_box"
+  }
+}

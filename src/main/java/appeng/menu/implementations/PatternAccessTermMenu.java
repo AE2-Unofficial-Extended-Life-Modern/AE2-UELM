@@ -57,6 +57,7 @@ import appeng.core.network.clientbound.SetLinkStatusPacket;
 import appeng.helpers.InventoryAction;
 import appeng.helpers.patternprovider.PatternContainer;
 import appeng.menu.AEBaseMenu;
+import appeng.menu.ToolboxMenu;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.guisync.LinkStatusAwareMenu;
 import appeng.util.inv.AppEngInternalInventory;
@@ -69,6 +70,7 @@ import appeng.util.inv.filter.IAEItemFilter;
 public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAwareMenu {
 
     private final IPatternAccessTermMenuHost host;
+    private final ToolboxMenu patternBox;
     @GuiSync(1)
     public ShowPatternProviders showPatternProviders = ShowPatternProviders.VISIBLE;
     private ILinkStatus linkStatus = ILinkStatus.ofDisconnected();
@@ -104,6 +106,7 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             boolean bindInventory) {
         super(menuType, id, ip, host);
         this.host = host;
+        this.patternBox = ToolboxMenu.patternBox(this);
         if (bindInventory) {
             this.createPlayerInventorySlots(ip);
         }
@@ -115,6 +118,8 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
         if (isClientSide()) {
             return;
         }
+
+        patternBox.tick();
 
         showPatternProviders = this.host.getConfigManager().getSetting(Settings.TERMINAL_SHOW_PATTERN_PROVIDERS);
 
@@ -147,6 +152,10 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
         } else {
             sendIncrementalUpdate();
         }
+    }
+
+    public ToolboxMenu getPatternBox() {
+        return patternBox;
     }
 
     @Nullable

@@ -69,6 +69,7 @@ import appeng.client.gui.widgets.FavoriteButton;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
+import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.core.AEConfig;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
@@ -164,6 +165,10 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
                 ShowPatternProviders.VISIBLE);
 
         this.addToLeftToolbar(showPatternProviders);
+
+        if (menu.getPatternBox().isPresent()) {
+            this.widgets.add("patternBox", ToolboxPanel.patternBox(style, menu.getPatternBox().getName()));
+        }
 
         this.searchField = widgets.addTextField("search");
         this.searchField.setResponder(str -> this.refreshList());
@@ -373,9 +378,8 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
                 }
             }
 
-            int clickedSlot = slot.getContainerSlot();
             var packet = new QuickMovePatternPacket(
-                    menu.containerId, clickedSlot, List.copyOf(visiblePatternContainers));
+                    menu.containerId, slot.index, List.copyOf(visiblePatternContainers));
             PacketDistributor.sendToServer(packet);
             return;
         }

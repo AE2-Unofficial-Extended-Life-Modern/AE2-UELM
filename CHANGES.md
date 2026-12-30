@@ -439,4 +439,12 @@ _No pull-request description was provided._
 
 </details>
 
+<!-- CHANGELOG-PR:61 -->
+<details>
+<summary><strong>Add a pattern box to store your patterns, similar to the network tool with upgrades</strong> · @ko-lja · merged 2026-12-23 19:15 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
 <!-- CHANGES:ENTRIES -->

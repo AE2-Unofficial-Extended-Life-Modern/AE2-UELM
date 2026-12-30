@@ -177,6 +177,8 @@ public enum GuiText implements LocalizationEnum {
     PatternAccessTerminalShort("Pattern A. Terminal"),
     PatternEncoding("Pattern Encoding"),
     Patterns("Patterns"),
+    PatternBox("Pattern Box"),
+    PatternStorage("Pattern Storage"),
     Pink("Pink"),
     PortableCell("Portable Cell"),
     PowerInputRate("Energy Generation: %s"),

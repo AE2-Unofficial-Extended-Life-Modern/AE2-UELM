@@ -1,6 +1,6 @@
 {
   "$schema": "../schema.json",
-  "includes": ["palette.json"],
+  "includes": ["palette.json", "pattern_box.json"],
   "widgets": {
     "verticalToolbar": {
       "left": 3,
