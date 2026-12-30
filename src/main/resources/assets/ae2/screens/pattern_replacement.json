@@ -1,0 +1,92 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json", "common/player_inventory.json"],
+  "background": {
+    "texture": "guis/pattern_replacement.png",
+    "textureWidth": 256,
+    "textureHeight": 320,
+    "srcRect": [0, 0, 176, 270]
+  },
+  "slots": {
+    "PATTERN_REPLACEMENT_FIND": {
+      "left": 51,
+      "top": 18
+    },
+    "PATTERN_REPLACEMENT_WITH": {
+      "left": 109,
+      "top": 18
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2.pattern_replacement_matrix"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "find_label": {
+      "text": {
+        "translate": "gui.ae2.PatternReplacementFind"
+      },
+      "position": {
+        "left": 59,
+        "top": 38
+      },
+      "align": "CENTER"
+    },
+    "with_label": {
+      "text": {
+        "translate": "gui.ae2.PatternReplacementWith"
+      },
+      "position": {
+        "left": 117,
+        "top": 38
+      },
+      "align": "CENTER"
+    },
+    "amount_label": {
+      "text": {
+        "translate": "gui.ae2.PatternReplacementAmount"
+      },
+      "position": {
+        "left": 8,
+        "top": 53
+      }
+    },
+    "totals": {
+      "position": {
+        "left": 8,
+        "top": 155
+      },
+      "maxWidth": 112
+    }
+  },
+  "widgets": {
+    "formula": {
+      "left": 56,
+      "top": 51,
+      "width": 50,
+      "height": 12
+    },
+    "scope": {
+      "left": 110,
+      "top": 49,
+      "width": 58,
+      "height": 16
+    },
+    "scrollbar": {
+      "left": 156,
+      "top": 70,
+      "height": 80
+    },
+    "apply": {
+      "left": 124,
+      "top": 155,
+      "width": 44,
+      "height": 16
+    }
+  }
+}

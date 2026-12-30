@@ -84,6 +84,8 @@ public final class Settings {
             YesNo.NO);
     public static final Setting<YesNo> ALLOW_PATTERN_OPTIMIZATION = register("allow_pattern_optimization",
             YesNo.YES, YesNo.NO);
+    public static final Setting<YesNo> ALLOW_PATTERN_REPLACEMENT = register("allow_pattern_replacement",
+            YesNo.YES, YesNo.NO);
     public static final Setting<YesNo> CRAFT_VIA_REDSTONE = register("craft_via_redstone", YesNo.YES, YesNo.NO);
     public static final Setting<StorageFilter> STORAGE_FILTER = register("storage_filter", StorageFilter.class);
     public static final Setting<YesNo> PLACE_BLOCK = register("place_block", YesNo.YES, YesNo.NO);

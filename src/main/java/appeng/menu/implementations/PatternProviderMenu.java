@@ -61,6 +61,8 @@ public class PatternProviderMenu extends AEBaseMenu {
     public GenericStack unlockStack = null;
     @GuiSync(800)
     public YesNo allowPatternOptimization = YesNo.YES;
+    @GuiSync(801)
+    public YesNo allowPatternReplacement = YesNo.YES;
 
     public PatternProviderMenu(int id, Inventory playerInventory, PatternProviderLogicHost host) {
         this(TYPE, id, playerInventory, host);
@@ -99,6 +101,7 @@ public class PatternProviderMenu extends AEBaseMenu {
             craftingLockedReason = logic.getCraftingLockedReason();
             unlockStack = logic.getUnlockStack();
             allowPatternOptimization = logic.getConfigManager().getSetting(Settings.ALLOW_PATTERN_OPTIMIZATION);
+            allowPatternReplacement = logic.getConfigManager().getSetting(Settings.ALLOW_PATTERN_REPLACEMENT);
             patternBox.tick();
         }
 
@@ -131,6 +134,10 @@ public class PatternProviderMenu extends AEBaseMenu {
 
     public YesNo getAllowPatternOptimization() {
         return allowPatternOptimization;
+    }
+
+    public YesNo getAllowPatternReplacement() {
+        return allowPatternReplacement;
     }
 
     public ToolboxMenu getPatternBox() {

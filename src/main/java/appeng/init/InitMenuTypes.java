@@ -41,6 +41,7 @@ import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MolecularAssemblerMenu;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.menu.implementations.PatternProviderMenu;
+import appeng.menu.implementations.PatternReplacementMenu;
 import appeng.menu.implementations.PriorityMenu;
 import appeng.menu.implementations.QNBMenu;
 import appeng.menu.implementations.QuartzKnifeMenu;
@@ -114,6 +115,7 @@ public final class InitMenuTypes {
                 StorageBusMenu.TYPE,
                 StorageLevelEmitterMenu.TYPE,
                 SuperMEReplenisherMenu.TYPE,
+                PatternReplacementMenu.TYPE,
                 VibrationChamberMenu.TYPE,
                 WirelessCraftingTermMenu.TYPE,
                 WirelessAccessPointMenu.TYPE);
