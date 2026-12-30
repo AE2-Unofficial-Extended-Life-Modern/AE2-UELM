@@ -36,10 +36,12 @@ import net.minecraft.world.level.entity.Visibility;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 
+import appeng.api.movable.SpatialSwapEvent;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.stats.AdvancementTriggers;
 
@@ -205,6 +207,9 @@ public class SpatialStorageHelper {
                 new TriggerUpdates(srcLevel));
         this.transverseEdges(dstX, dstY, dstZ, dstX + scaleX, dstY + scaleY, dstZ + scaleZ,
                 new TriggerUpdates(dstLevel));
+
+        NeoForge.EVENT_BUS.post(new SpatialSwapEvent(srcLevel, cSrc.getChanged()));
+        NeoForge.EVENT_BUS.post(new SpatialSwapEvent(dstLevel, cDst.getChanged()));
     }
 
     // Force-loads entity-chunks that are not currently loaded and returns the chunks
