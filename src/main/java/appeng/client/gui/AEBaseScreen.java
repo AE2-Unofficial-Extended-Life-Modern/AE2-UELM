@@ -526,7 +526,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             Icon.SLOT_BACKGROUND.getBlitter()
                     .dest(leftPos + pos.getX(), topPos + pos.getY())
                     .color(1, 1, 1, alpha)
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
         }
     }
 
@@ -812,7 +812,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         var generatedBackground = style.getGeneratedBackground();
         if (generatedBackground != null) {
-            BackgroundGenerator.draw(
+            BackgroundGenerator.drawThemed(
                     generatedBackground.getWidth(),
                     generatedBackground.getHeight(),
                     guiGraphics,
@@ -822,7 +822,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         var background = style.getBackground();
         if (background != null) {
-            background.dest(offsetX, offsetY).blit(guiGraphics);
+            background.dest(offsetX, offsetY).blitThemed(guiGraphics);
         }
 
     }
@@ -861,7 +861,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             s.getIcon().getBlitter()
                     .dest(s.x, s.y)
                     .opacity(s.getOpacityOfIcon())
-                    .blit(guiGraphics);
+                    .blitThemed(guiGraphics);
         }
 
         // Draw a red background for slots that are in an invalid state

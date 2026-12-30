@@ -82,7 +82,7 @@ public class TabButton extends Button implements ITooltip {
                 }
             };
             if (!disableBackground) {
-                backdrop.getBlitter().dest(getX(), getY()).blit(guiGraphics);
+                backdrop.getBlitter().dest(getX(), getY()).blitThemed(guiGraphics);
             }
 
             var iconX = switch (this.style) {

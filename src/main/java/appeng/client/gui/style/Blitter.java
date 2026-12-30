@@ -41,6 +41,7 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
+import appeng.client.gui.ScreenColor;
 import appeng.core.AppEng;
 
 /**
@@ -268,6 +269,21 @@ public final class Blitter {
     }
 
     public void blit(GuiGraphics guiGraphics) {
+        blit(guiGraphics, r, g, b);
+    }
+
+    /**
+     * Same as {@link #blit(GuiGraphics)}, but tinted with the screen color chosen by the player. Use this for screen
+     * backgrounds and controls, but not for icons or content such as fluids.
+     */
+    public void blitThemed(GuiGraphics guiGraphics) {
+        blit(guiGraphics,
+                Math.round(r * ScreenColor.getRed()),
+                Math.round(g * ScreenColor.getGreen()),
+                Math.round(b * ScreenColor.getBlue()));
+    }
+
+    private void blit(GuiGraphics guiGraphics, int r, int g, int b) {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.setShaderTexture(0, this.texture);
 

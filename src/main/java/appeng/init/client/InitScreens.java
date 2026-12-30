@@ -35,6 +35,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.CellWorkbenchScreen;
+import appeng.client.gui.implementations.ColorizerScreen;
 import appeng.client.gui.implementations.CondenserScreen;
 import appeng.client.gui.implementations.DriveScreen;
 import appeng.client.gui.implementations.EnergyLevelEmitterScreen;
@@ -75,6 +76,7 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.StyleManager;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.implementations.CellWorkbenchMenu;
+import appeng.menu.implementations.ColorizerMenu;
 import appeng.menu.implementations.CondenserMenu;
 import appeng.menu.implementations.DriveMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
@@ -162,6 +164,7 @@ public final class InitScreens {
         register(event, CraftingStatusMenu.TYPE, CraftingStatusScreen::new, "/screens/crafting_status.json");
         register(event, SpatialAnchorMenu.TYPE, SpatialAnchorScreen::new, "/screens/spatial_anchor.json");
         register(event, SuperMEReplenisherMenu.TYPE, SuperMEReplenisherScreen::new, "/screens/super_me_replenisher.json");
+        register(event, ColorizerMenu.TYPE, ColorizerScreen::new, "/screens/colorizer.json");
         register(event, PatternBoxMenu.TYPE, PatternBoxScreen::new, "/screens/pattern_box.json");
 
         // Terminals

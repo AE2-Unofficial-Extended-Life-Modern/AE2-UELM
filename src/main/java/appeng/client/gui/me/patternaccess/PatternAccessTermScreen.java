@@ -62,6 +62,7 @@ import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.storage.ILinkStatus;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.me.common.TerminalFavorites;
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
@@ -71,7 +72,6 @@ import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.core.AEConfig;
-import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.core.network.serverbound.InventoryActionPacket;
 import appeng.core.network.serverbound.QuickMovePatternPacket;
@@ -674,9 +674,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
      * @see GuiGraphics#blit(ResourceLocation, int, int, int, int, int, int)
      */
     private void blit(GuiGraphics guiGraphics, int offsetX, int offsetY, Rect2i srcRect) {
-        var texture = AppEng.makeId("textures/guis/patternaccessterminal.png");
-        guiGraphics.blit(texture, offsetX, offsetY, srcRect.getX(), srcRect.getY(), srcRect.getWidth(),
-                srcRect.getHeight());
+        Blitter.texture("guis/patternaccessterminal.png").src(srcRect).dest(offsetX, offsetY).blitThemed(guiGraphics);
     }
 
     protected int getVisibleRows() {

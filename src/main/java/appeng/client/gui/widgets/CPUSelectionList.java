@@ -186,7 +186,7 @@ public class CPUSelectionList implements ICompositeWidget {
         var x = bounds.getX() + this.bounds.getX();
         var y = bounds.getY() + this.bounds.getY();
 
-        header.dest(x, y, header.getSrcWidth(), header.getSrcHeight()).blit(guiGraphics);
+        header.dest(x, y, header.getSrcWidth(), header.getSrcHeight()).blitThemed(guiGraphics);
         /*
          * background.dest( x, y, this.bounds.getWidth(), this.bounds.getHeight()).blit(guiGraphics);
          */
@@ -209,12 +209,12 @@ public class CPUSelectionList implements ICompositeWidget {
             } else if (index + 1 == visibleRows) {
                 blitter = lastRow;
             }
-            blitter.dest(bounds.getX() + this.bounds.getX(), y).blit(guiGraphics);
+            blitter.dest(bounds.getX() + this.bounds.getX(), y).blitThemed(guiGraphics);
 
             if (cpu.serial() == menu.getSelectedCpuSerial()) {
-                buttonBgSelected.dest(x, y).blit(guiGraphics);
+                buttonBgSelected.dest(x, y).blitThemed(guiGraphics);
             } else {
-                buttonBg.dest(x, y).blit(guiGraphics);
+                buttonBg.dest(x, y).blitThemed(guiGraphics);
             }
 
             var name = getCpuName(cpu);
@@ -277,10 +277,10 @@ public class CPUSelectionList implements ICompositeWidget {
             } else if (index + 1 == visibleRows) {
                 blitter = lastRow;
             }
-            blitter.dest(bounds.getX() + this.bounds.getX(), y).blit(guiGraphics);
+            blitter.dest(bounds.getX() + this.bounds.getX(), y).blitThemed(guiGraphics);
             y += buttonBg.getSrcHeight() + 1;
         }
-        bottom.dest(bounds.getX() + this.bounds.getX(), y - 1).blit(guiGraphics);
+        bottom.dest(bounds.getX() + this.bounds.getX(), y - 1).blitThemed(guiGraphics);
     }
 
     private Component getCpuName(CraftingStatusMenu.CraftingCpuListEntry cpu) {

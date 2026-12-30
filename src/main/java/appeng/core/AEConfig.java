@@ -443,6 +443,15 @@ public final class AEConfig {
         return client.maxPinnedRows.get();
     }
 
+    public int getScreenColor() {
+        return client.screenColor.get();
+    }
+
+    public void setScreenColor(int color) {
+        client.screenColor.set(color);
+        client.spec.save();
+    }
+
     private static class ClientConfig {
         private final ModConfigSpec spec;
 
@@ -459,6 +468,7 @@ public final class AEConfig {
         public final BooleanValue showPlacementPreview;
         public final BooleanValue notifyForFinishedCraftingJobs;
         public final EnumValue<RecipeTransferMode> recipeTransferMode;
+        public final IntValue screenColor;
 
         // Terminal Settings
         public final EnumValue<ControllerAnimation> controllerAnimation;
@@ -510,6 +520,8 @@ public final class AEConfig {
                     "Show toast when long-running crafting jobs finish.");
             this.recipeTransferMode = defineEnum(builder, "recipeTransferMode", RecipeTransferMode.ADD,
                     "How to handle doing a recipe transfer into a GUI that already has filters set.");
+            this.screenColor = define(builder, "screenColor", 0xFFFFFF, 0, 0xFFFFFF,
+                    "Color applied to all AE2 screens, as a decimal RGB value.");
             builder.pop();
 
             var terminals = builder.push("terminals");

@@ -74,7 +74,8 @@ public abstract class IconButton extends Button implements ITooltip {
 
             if (this.halfSize) {
                 if (!disableBackground) {
-                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(getX(), getY()).zOffset(10).blit(guiGraphics);
+                    Icon.TOOLBAR_BUTTON_BACKGROUND.getBlitter().dest(getX(), getY()).zOffset(10)
+                            .blitThemed(guiGraphics);
                 }
                 if (item != null) {
                     guiGraphics.renderItem(new ItemStack(item), getX(), getY(), 0, 20);
@@ -93,7 +94,7 @@ public abstract class IconButton extends Button implements ITooltip {
                     bgIcon.getBlitter()
                             .dest(getX() - 1, getY() + yOffset, 18, 20)
                             .zOffset(2)
-                            .blit(guiGraphics);
+                            .blitThemed(guiGraphics);
                 }
                 if (item != null) {
                     guiGraphics.renderItem(new ItemStack(item), getX(), getY() + 1 + yOffset, 0, 3);

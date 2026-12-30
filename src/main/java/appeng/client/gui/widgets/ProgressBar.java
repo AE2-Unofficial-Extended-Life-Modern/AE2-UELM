@@ -87,7 +87,7 @@ public class ProgressBar extends AbstractWidget implements ITooltip {
                 srcW -= diff;
             }
 
-            blitter.src(srcX, srcY, srcW, srcH).dest(destX, destY).blit(guiGraphics);
+            blitter.src(srcX, srcY, srcW, srcH).dest(destX, destY).blitThemed(guiGraphics);
         }
     }
 

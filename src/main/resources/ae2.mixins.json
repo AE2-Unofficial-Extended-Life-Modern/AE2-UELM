@@ -15,6 +15,7 @@
     "StructureTemplateMixin"
   ],
   "client": [
+    "AbstractButtonMixin",
     "AbstractContainerScreenMixin",
     "GuiGraphicsMixin",
     "WrappedGenericStackTooltipModIdMixin",

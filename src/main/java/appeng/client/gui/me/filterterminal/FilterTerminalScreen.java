@@ -33,6 +33,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.me.common.TerminalFavorites;
+import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
@@ -42,7 +43,6 @@ import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.render.HighlightManager;
 import appeng.core.AEConfig;
-import appeng.core.AppEng;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
@@ -425,9 +425,7 @@ public class FilterTerminalScreen<C extends FilterTerminalMenu> extends AEBaseSc
     }
 
     private void blit(GuiGraphics guiGraphics, int offsetX, int offsetY, Rect2i source) {
-        var texture = AppEng.makeId("textures/guis/filterterminal.png");
-        guiGraphics.blit(texture, offsetX, offsetY, source.getX(), source.getY(), source.getWidth(),
-                source.getHeight());
+        Blitter.texture("guis/filterterminal.png").src(source).dest(offsetX, offsetY).blitThemed(guiGraphics);
     }
 
     private void reinitialize() {

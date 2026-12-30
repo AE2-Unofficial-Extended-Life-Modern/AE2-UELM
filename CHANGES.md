@@ -447,4 +447,12 @@ _No pull-request description was provided._
 
 </details>
 
+<!-- CHANGELOG-PR:62 -->
+<details>
+<summary><strong>Add a colorizer to easily change the tint and appearance of any ae2(and addon) screens</strong> · @ko-lja · merged 2026-12-23 19:24 UTC</summary>
+
+_No pull-request description was provided._
+
+</details>
+
 <!-- CHANGES:ENTRIES -->

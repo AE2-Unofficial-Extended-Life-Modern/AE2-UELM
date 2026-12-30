@@ -118,7 +118,7 @@ public class Scrollbar implements IScrollSource, ICompositeWidget {
             image = Blitter.guiSprite(style.enabledSprite());
         }
 
-        image.dest(this.displayX, this.displayY + yOffset).blit(guiGraphics);
+        image.dest(this.displayX, this.displayY + yOffset).blitThemed(guiGraphics);
     }
 
     /**
