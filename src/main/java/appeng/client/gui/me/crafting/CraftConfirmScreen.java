@@ -31,12 +31,15 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
+import appeng.api.config.ActionItems;
 import appeng.api.config.Settings;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.AESubScreen;
 import appeng.client.gui.Icon;
 import appeng.client.gui.StackWithBounds;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.TerminalStyle;
+import appeng.client.gui.widgets.ActionButton;
 import appeng.client.gui.widgets.IconButton;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.SettingToggleButton;
@@ -60,6 +63,7 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
 
     private SettingToggleButton<appeng.api.config.TerminalStyle> terminalStyleButton;
     private IconButton exportButton;
+    private final ActionButton optimizeButton;
 
     private final TerminalStyle terminalStyle;
     private int rows = 0;
@@ -105,6 +109,10 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
             });
             this.exportButton.active = false;
         }
+
+        this.optimizeButton = this.addToLeftToolbar(
+                new ActionButton(ActionItems.OPTIMIZE_PATTERNS, menu::requestPatternOptimizer));
+        this.optimizeButton.active = false;
     }
 
     @Override
@@ -147,6 +155,13 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
         if (this.exportButton != null) {
             this.exportButton.active = hasPlan;
         }
+        this.optimizeButton.active = hasPlan && !plan.isSimulation() && menu.canOptimizePatterns;
+
+        var optimizerEntries = menu.takePatternOptimizerEntries();
+        if (optimizerEntries != null) {
+            switchToScreen(new PatternOptimizerScreen(this, optimizerEntries));
+            return;
+        }
 
         // Show additional status about the selected CPU and plan when the planning is done
         Component planDetails = GuiText.CalculatingWait.text();
@@ -176,6 +191,13 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
         if (this.terminalStyleButton != null) {
             this.terminalStyleButton.set(AEConfig.instance().getTerminalStyle());
         }
+    }
+
+    @Override
+    protected <P extends AEBaseScreen<CraftConfirmMenu>> void onReturnFromSubScreen(
+            AESubScreen<CraftConfirmMenu, P> subScreen) {
+        super.onReturnFromSubScreen(subScreen);
+        menu.takePatternOptimizerEntries();
     }
 
     static Component getPlanTitle(@Nullable CraftingPlanSummary plan) {

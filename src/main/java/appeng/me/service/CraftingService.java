@@ -72,6 +72,7 @@ import appeng.crafting.CraftingLink;
 import appeng.crafting.CraftingLinkNexus;
 import appeng.crafting.execution.CraftingSubmitMode;
 import appeng.crafting.execution.CraftingSubmitResult;
+import appeng.crafting.pattern.AEProcessingPattern;
 import appeng.hooks.ticking.TickHandler;
 import appeng.me.cluster.implementations.CraftingCPUCluster;
 import appeng.me.helpers.InterestManager;
@@ -371,6 +372,9 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         if (job.simulation() && mode != CraftingSubmitMode.ALLOW_MISSING) {
             return CraftingSubmitResult.INCOMPLETE_PLAN;
         }
+        if (usesRemovedPattern(job)) {
+            return CraftingSubmitResult.INCOMPLETE_PLAN;
+        }
 
         CraftingCPUCluster cpuCluster;
 
@@ -391,6 +395,16 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         }
 
         return cpuCluster.submitJob(this.grid, job, src, requestingMachine, mode);
+    }
+
+    // patterns may have been rewritten since the plan was calculated, and such a job could never finish
+    private boolean usesRemovedPattern(ICraftingPlan plan) {
+        for (var pattern : plan.patternTimes().keySet()) {
+            if (pattern instanceof AEProcessingPattern && !getProviders(pattern).iterator().hasNext()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Nullable
@@ -486,6 +500,12 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
 
     public Iterable<ICraftingProvider> getProviders(IPatternDetails key) {
         return craftingProviders.getMediums(key);
+    }
+
+    public void collectJobPatterns(Set<IPatternDetails> out) {
+        for (var cluster : this.craftingCPUClusters) {
+            cluster.craftingLogic.collectJobPatterns(out);
+        }
     }
 
     public boolean hasCpu(ICraftingCPU cpu) {

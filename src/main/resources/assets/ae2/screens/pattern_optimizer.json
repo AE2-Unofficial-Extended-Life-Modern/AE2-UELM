@@ -1,0 +1,57 @@
+{
+  "$schema": "schema.json",
+  "includes": ["common/common.json"],
+  "background": {
+    "texture": "guis/craftingreport.png",
+    "srcRect": [0, 0, 238, 206]
+  },
+  "text": {
+    "dialog_title": {
+      "position": {
+        "left": 8,
+        "top": 7
+      }
+    },
+    "max_steps_label": {
+      "text": {
+        "translate": "gui.ae2.PatternOptimizerMaxSteps"
+      },
+      "position": {
+        "left": 12,
+        "bottom": 62
+      }
+    },
+    "status": {
+      "position": {
+        "left": 109,
+        "bottom": 41
+      },
+      "align": "CENTER"
+    }
+  },
+  "widgets": {
+    "scrollbar": {
+      "left": 218,
+      "top": 19,
+      "height": 114
+    },
+    "maxSteps": {
+      "left": 140,
+      "bottom": 66,
+      "width": 66,
+      "height": 12
+    },
+    "cancel": {
+      "left": 6,
+      "bottom": 25,
+      "width": 50,
+      "height": 20
+    },
+    "optimize": {
+      "left": 162,
+      "bottom": 25,
+      "width": 50,
+      "height": 20
+    }
+  }
+}

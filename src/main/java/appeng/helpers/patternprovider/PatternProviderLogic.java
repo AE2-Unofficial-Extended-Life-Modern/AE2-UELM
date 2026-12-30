@@ -139,6 +139,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
 
         this.configManager.registerSetting(Settings.BLOCKING_MODE, YesNo.NO);
         this.configManager.registerSetting(Settings.PATTERN_ACCESS_TERMINAL, YesNo.YES);
+        this.configManager.registerSetting(Settings.ALLOW_PATTERN_OPTIMIZATION, YesNo.YES);
         this.configManager.registerSetting(Settings.LOCK_CRAFTING_MODE, LockCraftingMode.NONE);
 
         this.returnInv = new PatternProviderReturnInventory(() -> {
@@ -238,7 +239,19 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     @Override
     public void onChangeInventory(InternalInventory inv, int slot) {
         this.saveChanges();
-        this.updatePatterns();
+        if (this.patternUpdatesSuspended) {
+            this.patternUpdatePending = true;
+        } else {
+            this.updatePatterns();
+        }
+    }
+
+    public void setPatternUpdatesSuspended(boolean suspended) {
+        this.patternUpdatesSuspended = suspended;
+        if (!suspended && this.patternUpdatePending) {
+            this.patternUpdatePending = false;
+            this.updatePatterns();
+        }
     }
 
     @Override
@@ -246,6 +259,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         Level level = this.host.getBlockEntity().getLevel();
         return level == null || level.isClientSide();
     }
+
+    private boolean patternUpdatesSuspended;
+    private boolean patternUpdatePending;
 
     public void updatePatterns() {
         patterns.clear();
@@ -562,12 +578,31 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             drops.add(stack);
         }
 
+        returnSendListToNetwork();
         for (var stack : this.sendList) {
             stack.what().addDrops(stack.amount(), drops, this.host.getBlockEntity().getLevel(),
                     this.host.getBlockEntity().getBlockPos());
         }
 
         this.returnInv.addDrops(drops, this.host.getBlockEntity().getLevel(), this.host.getBlockEntity().getBlockPos());
+    }
+
+    private void returnSendListToNetwork() {
+        var grid = this.mainNode.isActive() ? this.mainNode.getGrid() : null;
+        if (grid == null) {
+            return;
+        }
+
+        var storage = grid.getStorageService().getInventory();
+        for (var it = this.sendList.listIterator(); it.hasNext();) {
+            var stack = it.next();
+            long inserted = storage.insert(stack.what(), stack.amount(), Actionable.MODULATE, this.actionSource);
+            if (inserted >= stack.amount()) {
+                it.remove();
+            } else if (inserted > 0) {
+                it.set(new GenericStack(stack.what(), stack.amount() - inserted));
+            }
+        }
     }
 
     public void clearContent() {

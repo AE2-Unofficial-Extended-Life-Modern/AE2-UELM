@@ -306,6 +306,13 @@ public class SettingToggleButton<T extends Enum<T>> extends IconButton {
                     ButtonToolTips.AutoExport,
                     ButtonToolTips.AutoExportOff);
 
+            registerApp(Icon.PATTERN_OPTIMIZATION_ALLOWED, Settings.ALLOW_PATTERN_OPTIMIZATION, YesNo.YES,
+                    ButtonToolTips.PatternOptimization,
+                    ButtonToolTips.PatternOptimizationAllowed);
+            registerApp(Icon.PATTERN_OPTIMIZATION_DENIED, Settings.ALLOW_PATTERN_OPTIMIZATION, YesNo.NO,
+                    ButtonToolTips.PatternOptimization,
+                    ButtonToolTips.PatternOptimizationDenied);
+
             registerApp(Icon.INSCRIBER_BUFFER_HIGH, Settings.INSCRIBER_BUFFER_SIZE, YesNo.YES,
                     ButtonToolTips.InscriberBufferSize,
                     ButtonToolTips.InscriberBufferHigh);

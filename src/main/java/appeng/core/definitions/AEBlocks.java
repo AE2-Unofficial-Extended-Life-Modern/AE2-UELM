@@ -55,6 +55,7 @@ import appeng.block.crafting.CraftingMonitorBlock;
 import appeng.block.crafting.CraftingUnitBlock;
 import appeng.block.crafting.CraftingUnitType;
 import appeng.block.crafting.MolecularAssemblerBlock;
+import appeng.block.crafting.PatternOptimizationMatrixBlock;
 import appeng.block.crafting.PatternProviderBlock;
 import appeng.block.misc.CellWorkbenchBlock;
 import appeng.block.misc.ChargerBlock;
@@ -181,6 +182,7 @@ public final class AEBlocks {
     public static final BlockDefinition<CellWorkbenchBlock> CELL_WORKBENCH = block("Cell Workbench", AEBlockIds.CELL_WORKBENCH, CellWorkbenchBlock::new);
     public static final BlockDefinition<IOPortBlock> IO_PORT = block("ME IO Port", AEBlockIds.IO_PORT, IOPortBlock::new);
     public static final BlockDefinition<SuperMEReplenisherBlock> SUPER_ME_REPLENISHER = block("Super ME Replenisher", AEBlockIds.SUPER_ME_REPLENISHER, SuperMEReplenisherBlock::new);
+    public static final BlockDefinition<PatternOptimizationMatrixBlock> PATTERN_OPTIMIZATION_MATRIX = block("Pattern Optimization Matrix", AEBlockIds.PATTERN_OPTIMIZATION_MATRIX, PatternOptimizationMatrixBlock::new);
     public static final BlockDefinition<CondenserBlock> CONDENSER = block("Matter Condenser", AEBlockIds.CONDENSER, CondenserBlock::new);
     public static final BlockDefinition<EnergyAcceptorBlock> ENERGY_ACCEPTOR = block("Energy Acceptor", AEBlockIds.ENERGY_ACCEPTOR, EnergyAcceptorBlock::new);
     public static final BlockDefinition<CrystalResonanceGeneratorBlock> CRYSTAL_RESONANCE_GENERATOR = block("Crystal Resonance Generator", AEBlockIds.CRYSTAL_RESONANCE_GENERATOR, CrystalResonanceGeneratorBlock::new);

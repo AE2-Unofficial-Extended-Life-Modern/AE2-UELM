@@ -32,6 +32,7 @@ import net.minecraft.world.level.Level;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
+import appeng.api.crafting.IPatternDetails;
 import appeng.api.features.IPlayerRegistry;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.crafting.ICraftingLink;
@@ -479,6 +480,12 @@ public class CraftingCpuLogic {
 
     public long getLastModifiedOnTick() {
         return lastModifiedOnTick;
+    }
+
+    public void collectJobPatterns(Set<IPatternDetails> out) {
+        if (job != null) {
+            out.addAll(job.tasks.keySet());
+        }
     }
 
     public boolean hasJob() {
