@@ -10,5 +10,7 @@ import appeng.api.stacks.AEKey;
 public record PatternTooltipComponent(
         List<AEKey> inputs,
         List<AEKey> outputs,
-        List<Component> lines) implements TooltipComponent {
+        List<Line> lines) implements TooltipComponent {
+    public record Line(Component text, boolean hasIcon) {
+    }
 }

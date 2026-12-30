@@ -169,40 +169,51 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
 
     private static List<Component> patternTooltip(@Nullable PatternDetailsTooltip tooltip, String author,
             String indent) {
-        var lines = new ArrayList<Component>();
+        return patternTooltipLines(tooltip, author).stream()
+                .map(line -> line.hasIcon() ? Component.literal(indent).append(line.text()) : line.text())
+                .toList();
+    }
+
+    public static List<PatternTooltipComponent.Line> patternTooltipLines(@Nullable PatternDetailsTooltip tooltip,
+            String author) {
+        var lines = new ArrayList<PatternTooltipComponent.Line>();
 
         if (tooltip != null) {
             if (!tooltip.getOutputs().isEmpty()) {
-                lines.add(Component.empty().append(tooltip.getOutputMethod()).append(":")
-                        .withStyle(ChatFormatting.DARK_AQUA));
+                lines.add(textLine(Component.empty().append(tooltip.getOutputMethod()).append(":")
+                        .withStyle(ChatFormatting.DARK_AQUA)));
             }
             for (var output : tooltip.getOutputs()) {
-                lines.add(Component.literal(indent).append(getTooltipEntryLine(output, false)));
+                lines.add(new PatternTooltipComponent.Line(getTooltipEntryLine(output, false), true));
             }
 
             if (!tooltip.getInputs().isEmpty()) {
-                lines.add(GuiText.Ingredients.text().withStyle(ChatFormatting.DARK_GREEN));
+                lines.add(textLine(GuiText.Ingredients.text().withStyle(ChatFormatting.DARK_GREEN)));
             }
             for (var input : tooltip.getInputs()) {
-                lines.add(Component.literal(indent).append(getTooltipEntryLine(input, true)));
+                lines.add(new PatternTooltipComponent.Line(getTooltipEntryLine(input, true), true));
             }
 
             for (var property : tooltip.getProperties()) {
                 if (property.value() != null) {
-                    lines.add(Component.empty().append(property.name())
+                    lines.add(textLine(Component.empty().append(property.name())
                             .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
-                            .append(property.value()));
+                            .append(property.value())));
                 } else {
-                    lines.add(Component.empty().withStyle(ChatFormatting.GRAY).append(property.name()));
+                    lines.add(textLine(Component.empty().withStyle(ChatFormatting.GRAY).append(property.name())));
                 }
             }
         }
 
         if (!author.isEmpty()) {
-            lines.add(GuiText.EncodedBy.text(author).withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(textLine(GuiText.EncodedBy.text(author).withStyle(ChatFormatting.LIGHT_PURPLE)));
         }
 
         return lines;
+    }
+
+    private static PatternTooltipComponent.Line textLine(Component text) {
+        return new PatternTooltipComponent.Line(text, false);
     }
 
     @Deprecated
@@ -314,7 +325,7 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
             return Optional.of(new PatternTooltipComponent(
                     tooltip.getInputs().stream().map(GenericStack::what).toList(),
                     tooltip.getOutputs().stream().map(GenericStack::what).toList(),
-                    patternTooltip(tooltip, details.getAuthor())));
+                    patternTooltipLines(tooltip, details.getAuthor())));
         } catch (Exception e) {
             return Optional.empty();
         }
