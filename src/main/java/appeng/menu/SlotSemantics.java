@@ -75,6 +75,7 @@ public final class SlotSemantics {
     public static final SlotSemantic PLAYER_INVENTORY = register("PLAYER_INVENTORY", true, 2000);
     public static final SlotSemantic PLAYER_HOTBAR = register("PLAYER_HOTBAR", true, 1000);
     public static final SlotSemantic TOOLBOX = register("TOOLBOX", true, 3000);
+    public static final SlotSemantic PATTERN_BOX = register("PATTERN_BOX", true, 3000);
     /**
      * Used for configuration slots that configure a filter, such as on planes, import/export busses, etc.
      */
@@ -120,4 +121,9 @@ public final class SlotSemantics {
     public static final SlotSemantic CRAFTING_RESULT = register("CRAFTING_RESULT", false);
 
     public static final SlotSemantic MISSING_INGREDIENT = register("MISSING_INGREDIENT", true);
+    // replenisher
+    public static final SlotSemantic LEFT_STORAGE_CELL = SlotSemantics
+            .register("SUPER_ME_REPLENISHER_LEFT_STORAGE_CELL", false);
+    public static final SlotSemantic RIGHT_STORAGE_CELL = SlotSemantics
+            .register("SUPER_ME_REPLENISHER_RIGHT_STORAGE_CELL", false);
 }

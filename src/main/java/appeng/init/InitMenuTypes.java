@@ -26,9 +26,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
 
 import appeng.menu.implementations.CellWorkbenchMenu;
+import appeng.menu.implementations.ColorizerMenu;
 import appeng.menu.implementations.CondenserMenu;
 import appeng.menu.implementations.DriveMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
+import appeng.menu.implementations.FilterTerminalMenu;
+import appeng.menu.implementations.FilterTerminalSetAmountMenu;
 import appeng.menu.implementations.FormationPlaneMenu;
 import appeng.menu.implementations.IOBusMenu;
 import appeng.menu.implementations.IOPortMenu;
@@ -47,6 +50,7 @@ import appeng.menu.implementations.SpatialAnchorMenu;
 import appeng.menu.implementations.SpatialIOPortMenu;
 import appeng.menu.implementations.StorageBusMenu;
 import appeng.menu.implementations.StorageLevelEmitterMenu;
+import appeng.menu.implementations.SuperMEReplenisherMenu;
 import appeng.menu.implementations.VibrationChamberMenu;
 import appeng.menu.implementations.WirelessAccessPointMenu;
 import appeng.menu.me.common.MEStorageMenu;
@@ -56,6 +60,7 @@ import appeng.menu.me.crafting.CraftingCPUMenu;
 import appeng.menu.me.crafting.CraftingStatusMenu;
 import appeng.menu.me.items.BasicCellChestMenu;
 import appeng.menu.me.items.CraftingTermMenu;
+import appeng.menu.me.items.PatternBoxMenu;
 import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.menu.me.items.WirelessCraftingTermMenu;
 import appeng.menu.me.networktool.NetworkStatusMenu;
@@ -72,6 +77,7 @@ public final class InitMenuTypes {
                 BasicCellChestMenu.TYPE,
                 CellWorkbenchMenu.TYPE,
                 MEChestMenu.TYPE,
+                ColorizerMenu.TYPE,
                 CondenserMenu.TYPE,
                 CraftAmountMenu.TYPE,
                 CraftConfirmMenu.TYPE,
@@ -86,6 +92,8 @@ public final class InitMenuTypes {
                 IOPortMenu.TYPE,
                 InscriberMenu.TYPE,
                 InterfaceMenu.TYPE,
+                FilterTerminalMenu.TYPE,
+                FilterTerminalSetAmountMenu.TYPE,
                 MEStorageMenu.TYPE,
                 MEStorageMenu.PORTABLE_FLUID_CELL_TYPE,
                 MEStorageMenu.PORTABLE_ITEM_CELL_TYPE,
@@ -97,6 +105,7 @@ public final class InitMenuTypes {
                 PatternAccessTermMenu.TYPE,
                 PatternProviderMenu.TYPE,
                 PatternEncodingTermMenu.TYPE,
+                PatternBoxMenu.TYPE,
                 PriorityMenu.TYPE,
                 QNBMenu.TYPE,
                 QuartzKnifeMenu.TYPE,
@@ -106,6 +115,7 @@ public final class InitMenuTypes {
                 SpatialIOPortMenu.TYPE,
                 StorageBusMenu.TYPE,
                 StorageLevelEmitterMenu.TYPE,
+                SuperMEReplenisherMenu.TYPE,
                 VibrationChamberMenu.TYPE,
                 WirelessCraftingTermMenu.TYPE,
                 WirelessAccessPointMenu.TYPE);

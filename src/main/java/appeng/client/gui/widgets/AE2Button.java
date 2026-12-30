@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
+import appeng.client.gui.ScreenColor;
 import appeng.core.AppEng;
 
 public class AE2Button extends Button {
@@ -29,7 +30,7 @@ public class AE2Button extends Button {
     @Override
     protected void renderWidget(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         Minecraft minecraft = Minecraft.getInstance();
-        pGuiGraphics.setColor(1.0F, 1.0F, 1.0F, this.alpha);
+        pGuiGraphics.setColor(ScreenColor.getRed(), ScreenColor.getGreen(), ScreenColor.getBlue(), this.alpha);
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
         pGuiGraphics.blitSprite(SPRITES.get(this.active, this.isHovered()), this.getX(), this.getY(), this.getWidth(),

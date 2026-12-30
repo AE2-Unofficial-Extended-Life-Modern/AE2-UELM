@@ -20,6 +20,7 @@ import appeng.client.gui.Icon;
 import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.menu.AEBaseMenu;
+import appeng.menu.SlotSemantics;
 import appeng.menu.interfaces.KeyTypeSelectionMenu;
 
 public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu, P extends AEBaseScreen<C>>
@@ -34,6 +35,13 @@ public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu,
         widgets.add("keytypes", keyTypesWidget);
 
         setTextContent("dialog_title", dialogTitle);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+
+        setSlotsHidden(SlotSemantics.PATTERN_BOX, true);
     }
 
     private void addBackButton(ISubMenuHost subMenuHost) {

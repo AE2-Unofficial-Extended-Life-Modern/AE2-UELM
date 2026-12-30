@@ -64,6 +64,7 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.ENGINEERING_PROCESSOR_PRESS, "item/engineering_processor_press");
         flatSingleLayer(AEItems.ENGINEERING_PROCESSOR_PRINT, "item/printed_engineering_processor");
         flatSingleLayer(AEItems.EQUAL_DISTRIBUTION_CARD, "item/card_equal_distribution");
+        flatSingleLayer(AEItems.STICKY_CARD, "item/sticky_card");
         storageCell(AEItems.FLUID_CELL_1K, "item/fluid_storage_cell_1k");
         storageCell(AEItems.FLUID_CELL_4K, "item/fluid_storage_cell_4k");
         storageCell(AEItems.FLUID_CELL_16K, "item/fluid_storage_cell_16k");
@@ -91,6 +92,8 @@ public class ItemModelProvider extends net.neoforged.neoforge.client.model.gener
         flatSingleLayer(AEItems.NAME_PRESS, "item/name_press");
         flatSingleLayer(AEItems.NETHER_QUARTZ_KNIFE, "item/nether_quartz_cutting_knife");
         flatSingleLayer(AEItems.NETHER_QUARTZ_WRENCH, "item/nether_quartz_wrench");
+        flatSingleLayer(AEItems.COLORIZER, "item/colorizer");
+        flatSingleLayer(AEItems.PATTERN_BOX, "item/pattern_box");
         portableCell(AEItems.PORTABLE_ITEM_CELL1K, "item", "1k");
         portableCell(AEItems.PORTABLE_ITEM_CELL4K, "item", "4k");
         portableCell(AEItems.PORTABLE_ITEM_CELL16K, "item", "16k");

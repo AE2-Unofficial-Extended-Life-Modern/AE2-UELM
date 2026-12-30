@@ -30,6 +30,7 @@ import net.minecraft.client.renderer.Rect2i;
 import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.ICompositeWidget;
+import appeng.client.gui.ScreenColor;
 import appeng.core.AppEng;
 
 /**
@@ -122,6 +123,7 @@ public class VerticalButtonBar implements ICompositeWidget {
 
     @Override
     public void drawBackgroundLayer(GuiGraphics guiGraphics, Rect2i bounds, Point mouse) {
+        guiGraphics.setColor(ScreenColor.getRed(), ScreenColor.getGreen(), ScreenColor.getBlue(), 1);
         guiGraphics.blitSprite(
                 AppEng.makeId("vertical_buttons_bg"),
                 bounds.getX() + this.bounds.getX() - 2,
@@ -129,5 +131,6 @@ public class VerticalButtonBar implements ICompositeWidget {
                 1,
                 this.bounds.getWidth() + 1,
                 this.bounds.getHeight() + 4);
+        guiGraphics.setColor(1, 1, 1, 1);
     }
 }
