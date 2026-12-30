@@ -37,6 +37,7 @@ import appeng.api.config.CondenserOutput;
 import appeng.api.config.ControllerAnimation;
 import appeng.api.config.PowerMultiplier;
 import appeng.api.config.PowerUnit;
+import appeng.api.config.RecipeTransferMode;
 import appeng.api.config.Settings;
 import appeng.api.config.TerminalStyle;
 import appeng.api.networking.pathing.ChannelMode;
@@ -402,6 +403,10 @@ public final class AEConfig {
         }
     }
 
+    public RecipeTransferMode getRecipeTransferMode() {
+        return client.recipeTransferMode.get();
+    }
+
     public boolean isClearGridOnClose() {
         return client.clearGridOnClose.get();
     }
@@ -453,6 +458,7 @@ public final class AEConfig {
         public final BooleanValue debugGuiOverlays;
         public final BooleanValue showPlacementPreview;
         public final BooleanValue notifyForFinishedCraftingJobs;
+        public final EnumValue<RecipeTransferMode> recipeTransferMode;
 
         // Terminal Settings
         public final EnumValue<ControllerAnimation> controllerAnimation;
@@ -502,6 +508,8 @@ public final class AEConfig {
                     "Show a preview of part and facade placement");
             this.notifyForFinishedCraftingJobs = define(builder, "notifyForFinishedCraftingJobs", true,
                     "Show toast when long-running crafting jobs finish.");
+            this.recipeTransferMode = defineEnum(builder, "recipeTransferMode", RecipeTransferMode.ADD,
+                    "How to handle doing a recipe transfer into a GUI that already has filters set.");
             builder.pop();
 
             var terminals = builder.push("terminals");
